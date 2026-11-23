@@ -6,8 +6,7 @@
  * \file
  * \brief User-visible parameters for various environment infrastructures.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 
 #if !defined( SO_5_ENV_INFRASTRUCTURES_HPP )
@@ -42,8 +41,7 @@ namespace default_mt {
  * \note
  * This factory is used by default.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 SO_5_FUNC environment_infrastructure_factory_t
 factory();
@@ -66,8 +64,7 @@ namespace simple_mtsafe {
 	env_params.infrastructure_factory( factory(std::move(params)) );
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 class params_t
 	{
@@ -122,8 +119,7 @@ class params_t
 			} );
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 SO_5_FUNC environment_infrastructure_factory_t
 factory( params_t && params );
@@ -144,8 +140,7 @@ factory( params_t && params );
 			} );
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 inline environment_infrastructure_factory_t
 factory()
@@ -171,8 +166,7 @@ namespace simple_not_mtsafe {
 	env_params.infrastructure_factory( factory(std::move(params)) );
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 class params_t
 	{
@@ -227,8 +221,7 @@ class params_t
 			} );
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 SO_5_FUNC environment_infrastructure_factory_t
 factory( params_t && params );
@@ -249,8 +242,7 @@ factory( params_t && params );
 			} );
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 inline environment_infrastructure_factory_t
 factory()

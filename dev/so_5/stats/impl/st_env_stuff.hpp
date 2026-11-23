@@ -6,8 +6,7 @@
  * \file
  * \brief Various stuff dedicated for single-threaded environments.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 
 #if !defined( SO_5_STATS_IMPL_ST_ENV_STUFF_HPP )
@@ -32,8 +31,7 @@ namespace st_env_stuff {
 /*!
  * \brief An interface for initiation of next turn in stats distribution.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 class next_turn_handler_t
 	{
@@ -74,8 +72,7 @@ class next_turn_handler_t
  * do_deliver_message() is called on the context on the main environment's
  * thread.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 class next_turn_mbox_t final : public abstract_message_box_t
 	{
@@ -85,8 +82,7 @@ class next_turn_mbox_t final : public abstract_message_box_t
 		 * This attribute is necessary for correct implementation of
 		 * inherited environment() method.
 		 *
-		 * \since
-		 * v.5.6.0
+		 * \since v.5.6.0
 		 */
 		environment_t & m_env;
 

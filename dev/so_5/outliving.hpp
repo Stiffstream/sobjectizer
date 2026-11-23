@@ -6,8 +6,7 @@
  * This code is borrowed from cpp_util_3 project
  * (https://bitbucket.org/sobjectizerteam/cpp_util-3.0)
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 
 #if !defined( SO_5_OUTLIVING_HPP )
@@ -124,8 +123,7 @@ public :
  *
  * \sa outliving_reference_t
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename T >
 outliving_reference_t< T >
@@ -136,8 +134,7 @@ outliving_mutable( T & r ) { return outliving_reference_t<T>(r); }
  *
  * \sa outliving_reference_t
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename T >
 outliving_reference_t< const T >
@@ -148,8 +145,7 @@ outliving_const( T const & r ) { return outliving_reference_t<const T>(r); }
  *
  * \sa outliving_reference_t
  *
- * \since
- * v.5.5.22
+ * \since v.5.5.22
  */
 template< typename T >
 outliving_reference_t< const T >

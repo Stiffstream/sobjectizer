@@ -43,8 +43,7 @@ namespace
 
 /*!
  * \brief Just a helper function for consequetive call to shutdown and wait.
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  */
 template< class T >
 void
@@ -208,8 +207,7 @@ class dispatcher_template_t final : public disp_binder_t
 
 		/*!
 		 * \brief Data source for run-time monitoring of whole dispatcher.
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 */
 		class disp_data_source_t final : public stats::source_t
 			{
@@ -280,8 +278,7 @@ class dispatcher_template_t final : public disp_binder_t
 		/*!
 		 * \brief Parameters for the dispatcher.
 		 *
-		 * \since
-		 * v.5.5.10
+		 * \since v.5.5.10
 		 */
 		const disp_params_t m_params;
 
@@ -294,8 +291,7 @@ class dispatcher_template_t final : public disp_binder_t
 		/*!
 		 * \brief Data source for run-time monitoring.
 		 *
-		 * \since
-		 * v.5.5.4, v.5.6.0
+		 * \since v.5.5.4, v.5.6.0
 		 */
 		stats::auto_registered_source_holder_t< disp_data_source_t >
 				m_data_source;

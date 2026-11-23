@@ -6,8 +6,7 @@
  * \file
  * \brief A simple metafunction that always "returns" false.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 
 #if !defined( SO_5_DETAILS_ALWAYS_FALSE_HPP )
@@ -22,8 +21,7 @@ namespace details {
  *
  * Can be used to trigger static_assert.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<typename T>
 struct always_false

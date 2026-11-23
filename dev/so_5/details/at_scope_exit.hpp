@@ -6,8 +6,7 @@
  * \file
  * \brief A simple implementation of %at_scope_exit concept.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 
 #if !defined( SO_5_DETAILS_AT_SCOPED_EXIT_HPP )
@@ -23,8 +22,8 @@ namespace scope_exit_details {
 
 /*!
  * \brief Helper class for scope exit implementation.
- * \since
- * v.5.5.16
+ *
+ * \since v.5.5.16
  */
 template< typename L >
 class at_exit_t
@@ -53,8 +52,7 @@ class at_exit_t
 	}
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename L >
 scope_exit_details::at_exit_t< L >

@@ -4,8 +4,7 @@
 
 /*!
 	\file
-	\since
-	v.5.4.0
+	\since v.5.4.0
 
 	\brief A multi-producer/single-consumer mbox definition.
 */
@@ -138,8 +137,7 @@ ensure_sink_for_same_owner(
 //
 
 /*!
- * \since
- * v.5.4.0, v.5.7.1
+ * \since v.5.4.0, v.5.7.1
  *
  * \brief A multi-producer/single-consumer mbox definition.
  *
@@ -422,8 +420,7 @@ class mpsc_mbox_template_t final
 			}
 
 		/*!
-		 * \since
-		 * v.5.5.9
+		 * \since v.5.5.9
 		 *
 		 * \brief Helper method to do delivery actions under locked object.
 		 *

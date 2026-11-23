@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \file
  * \brief A vector-based storage for agent's subscriptions information.
@@ -25,8 +24,7 @@ namespace impl
 {
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief A vector-based storage for agent's subscriptions information.
  */
@@ -34,8 +32,7 @@ namespace vector_based_subscr_storage
 {
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief A vector-based storage for agent's subscriptions information.
  *

@@ -79,8 +79,7 @@ namespace impl
  * deleter. It allows to use the same unique_ptr for destroyable and
  * non-destroyable listeners.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 using internal_state_listener_unique_ptr_t =
 		std::unique_ptr<

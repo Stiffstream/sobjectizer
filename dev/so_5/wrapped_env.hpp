@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \file
  * \brief Class wrapped_env and its details.

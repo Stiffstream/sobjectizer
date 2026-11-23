@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \file
  * \brief Public interface of advanced thread pool dispatcher.
@@ -39,8 +38,7 @@ namespace adv_thread_pool
 /*!
  * \brief Alias for namespace with traits of event queue.
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 namespace queue_traits = so_5::disp::mpmc_queue_traits;
 
@@ -50,8 +48,7 @@ namespace queue_traits = so_5::disp::mpmc_queue_traits;
 /*!
  * \brief Parameters for %adv_thread_pool dispatcher.
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 class disp_params_t
 	:	public so_5::disp::reuse::work_thread_activity_tracking_flag_mixin_t< disp_params_t >
@@ -153,8 +150,7 @@ class disp_params_t
 /*!
  * \brief Type of FIFO mechanism for agent's demands.
  *
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 enum class fifo_t
 	{
@@ -184,8 +180,7 @@ enum class fifo_t
 /*!
  * \brief Parameters for binding agents to %adv_thread_pool dispatcher.
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 class bind_params_t
 	{
@@ -228,8 +223,7 @@ class actual_dispatcher_iface_t;
  * This class contains a minimum that is necessary for implementation
  * of dispatcher_handle class.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class basic_dispatcher_iface_t
 	:	public std::enable_shared_from_this<actual_dispatcher_iface_t>
@@ -254,8 +248,7 @@ class dispatcher_handle_maker_t;
 //
 
 /*!
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  *
  * \brief A handle for %adv_thread_pool dispatcher.
  */
@@ -399,8 +392,7 @@ auto coop = env.make_coop(
 	disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 SO_5_FUNC dispatcher_handle_t
 make_dispatcher(
@@ -430,8 +422,7 @@ auto coop = env.make_coop(
 	disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(
@@ -462,8 +453,7 @@ auto coop = env.make_coop(
 	disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(
@@ -495,8 +485,7 @@ auto coop = env.make_coop(
 	disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(

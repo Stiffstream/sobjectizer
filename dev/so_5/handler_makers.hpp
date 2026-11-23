@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \file
  * \brief Various stuff for creation of event handlers.
@@ -39,8 +38,7 @@ namespace details {
 /*!
  * \brief Various helpers for event subscription.
  *
- * \since
- * v.5.3.0
+ * \since v.5.3.0
  */
 namespace event_subscription_helpers
 {
@@ -87,8 +85,7 @@ get_actual_agent_pointer( agent_t & agent )
  *
  * \note Msg can't be a type of a signal.
  *
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  */
 template< typename Msg >
 struct event_handler_arg_maker
@@ -113,8 +110,7 @@ struct event_handler_arg_maker
 /*!
  * \brief A helper template for create an argument for event handler
  * in the case when argument is passed as message hood.
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  */
 template< typename Msg >
 struct event_handler_arg_maker< mhood_t< Msg > >
@@ -137,8 +133,7 @@ struct event_handler_arg_maker< mhood_t< Msg > >
  * \brief A helper template for create an argument for event handler
  * in the case when argument is passed as message hood.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Msg >
 struct event_handler_arg_maker< mhood_t< immutable_msg<Msg> > >
@@ -161,8 +156,7 @@ struct event_handler_arg_maker< mhood_t< immutable_msg<Msg> > >
  * \brief A helper template for create an argument for event handler
  * in the case when argument is passed as message hood.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Msg >
 struct event_handler_arg_maker< mhood_t< mutable_msg<Msg> > >
@@ -224,8 +218,7 @@ struct event_handler_arg_maker< immutable_msg<Msg> >
  * \brief Helper template for creation of event handler with actual
  * argument.
  *
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  */
 template< typename Handler_Type, typename Result, typename Arg >
 msg_type_and_handler_pair_t
@@ -499,8 +492,7 @@ enum class find_then_call_result_t
  * \brief Basic part of handlers_bunch implementation.
  *
  * \note This part is not depends on template parameters.
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  */
 struct handlers_bunch_basics_t
 	{
@@ -570,8 +562,7 @@ struct handlers_bunch_basics_t
 //
 /*!
  * \brief Template class for storing bunch of message handlers.
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  */
 template< std::size_t N >
 class handlers_bunch_t : private handlers_bunch_basics_t
@@ -644,8 +635,7 @@ class handlers_bunch_t : private handlers_bunch_basics_t
 /*!
  * \brief A specialization of handlers_bunch_t for the case when there
  * is no any handlers.
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  */
 template<>
 class handlers_bunch_t< 0 >

@@ -33,8 +33,7 @@ using mbox_id_t = unsigned long long;
 
 /*!
  * \brief Default value for null mbox_id.
- * \since
- * v.5.5.4.1
+ * \since v.5.5.4.1
  */
 inline mbox_id_t
 null_mbox_id()
@@ -44,8 +43,7 @@ null_mbox_id()
 
 /*!
  * \brief Thread safety indicator.
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 enum class thread_safety_t : std::uint8_t
 	{
@@ -57,15 +55,13 @@ enum class thread_safety_t : std::uint8_t
 
 /*!
  * \brief Shorthand for thread unsafety indicator.
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 const thread_safety_t not_thread_safe = thread_safety_t::unsafe;
 
 /*!
  * \brief Shorthand for thread safety indicator.
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 const thread_safety_t thread_safe = thread_safety_t::safe;
 
@@ -88,8 +84,7 @@ enum class work_thread_activity_tracking_t
 /*!
  * \brief A enum with variants of message mutability or immutability.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 enum class message_mutability_t
 	{
@@ -103,8 +98,7 @@ enum class message_mutability_t
 /*!
  * \brief A enum with variants of message kinds.
  *
- * \since
- * v.5.5.23
+ * \since v.5.5.23
  */
 enum class message_kind_t
 	{
@@ -126,8 +120,7 @@ enum class message_kind_t
 /*!
  * \brief ID of cooperation.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 using coop_id_t = std::uint_fast64_t;
 
@@ -148,8 +141,7 @@ using coop_id_t = std::uint_fast64_t;
  *   handler or just suppresses the message. In the case of enveloped message
  *   an intermediate handler should take the whole envelope.
  *
- * \since
- * v.5.7.0
+ * \since v.5.7.0
  */
 enum class event_handler_kind_t : char
 	{

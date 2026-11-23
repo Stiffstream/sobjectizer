@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Public part of message limit implementation.
  */

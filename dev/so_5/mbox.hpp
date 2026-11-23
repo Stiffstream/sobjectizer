@@ -31,8 +31,7 @@ namespace so_5
 {
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \brief Result of checking delivery posibility.
  */
@@ -44,8 +43,7 @@ enum class delivery_possibility_t
 	/*!
 	 * The actual message is hidden by an envelope.
 	 *
-	 * \since
-	 * v.5.5.23
+	 * \since v.5.5.23
 	 */
 	hidden_by_envelope
 };
@@ -54,8 +52,7 @@ enum class delivery_possibility_t
 // delivery_filter_t
 //
 /*!
- * \since
- * v.5.5.5
+ * \since v.5.5.5
  *
  * \brief An interface of delivery filter object.
  */
@@ -88,8 +85,7 @@ class SO_5_TYPE delivery_filter_t
 // delivery_filter_unique_ptr_t
 //
 /*!
- * \since
- * v.5.5.5
+ * \since v.5.5.5
  *
  * \brief An alias of unique_ptr for delivery_filter.
  */
@@ -152,8 +148,7 @@ class lambda_as_filter_t : public delivery_filter_t
 // mbox_type_t
 //
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Type of the message box.
  *
@@ -207,8 +202,7 @@ class SO_5_TYPE abstract_message_box_t : protected atomic_refcounted_t
 		virtual ~abstract_message_box_t() noexcept = default;
 
 		/*!
-		 * \since
-		 * v.5.4.0
+		 * \since v.5.4.0
 		 *
 		 * \brief Unique ID of this mbox.
 		 */
@@ -238,8 +232,7 @@ class SO_5_TYPE abstract_message_box_t : protected atomic_refcounted_t
 		query_name() const = 0;
 
 		/*!
-		 * \since
-		 * v.5.5.3
+		 * \since v.5.5.3
 		 *
 		 * \brief Get the type of message box.
 		 *
@@ -252,8 +245,7 @@ class SO_5_TYPE abstract_message_box_t : protected atomic_refcounted_t
 		type() const = 0;
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Deliver message for all subscribers with respect to message
 		 * limits.
@@ -286,8 +278,7 @@ class SO_5_TYPE abstract_message_box_t : protected atomic_refcounted_t
 		 * \{
 		 */
 		/*!
-		 * \since
-		 * v.5.5.5
+		 * \since v.5.5.5
 		 *
 		 * \brief Set a delivery filter for message type and subscriber.
 		 *
@@ -306,8 +297,7 @@ class SO_5_TYPE abstract_message_box_t : protected atomic_refcounted_t
 			abstract_message_sink_t & subscriber ) = 0;
 
 		/*!
-		 * \since
-		 * v.5.5.5
+		 * \since v.5.5.5
 		 *
 		 * \brief Removes delivery filter for message type and subscriber.
 		 */
@@ -321,8 +311,7 @@ class SO_5_TYPE abstract_message_box_t : protected atomic_refcounted_t
 
 		//! SObjectizer Environment for which the mbox is created.
 		/*!
-		 * \since
-		 * v.5.6.0
+		 * \since v.5.6.0
 		 */
 		[[nodiscard]]
 		virtual so_5::environment_t &
@@ -372,8 +361,7 @@ namespace low_level_api {
  * Because of that this function can be removed or changed in some
  * future version without prior notice.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< class Message >
 void
@@ -407,8 +395,7 @@ deliver_message(
  * Because of that this function can be removed or changed in some
  * future version without prior notice.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline void
 deliver_message(
@@ -438,8 +425,7 @@ deliver_message(
  * Because of that this function can be removed or changed in some
  * future version without prior notice.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< class Message >
 void

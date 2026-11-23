@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \file
  * \brief Helper class for accessing private functionality of environment-class.
@@ -27,8 +26,7 @@ namespace impl {
  * NOTE: the implementation of this class is in environment.cpp file.
  */
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \brief A helper class for accessing the functionality of
  * environment-class which is specific for SObjectizer internals only.
@@ -91,24 +89,21 @@ class SO_5_TYPE internal_env_iface_t
 		 * It was introduced in v.5.7.0 to allow the creation of
 		 * custom mboxes and mchains in separate libraries (like so5extra).
 		 * 
-		 * \since
-		 * v.5.7.0
+		 * \since v.5.7.0
 		 */
 		[[nodiscard]] so_5::msg_tracing::holder_t &
 		msg_tracing_stuff_nonchecked() const noexcept;
 
 		//! Get default lock_factory for MPSC queues.
 		/*!
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 */
 		so_5::disp::mpsc_queue_traits::lock_factory_t
 		default_mpsc_queue_lock_factory() const;
 
 		//! Get default lock_factory for MPMC queues.
 		/*!
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 */
 		so_5::disp::mpmc_queue_traits::lock_factory_t
 		default_mpmc_queue_lock_factory() const;
@@ -127,8 +122,7 @@ class SO_5_TYPE internal_env_iface_t
 		 * \attention
 		 * The pointer returned should be used as pointer to event queue.
 		 *
-		 * \since
-		 * v.5.5.24
+		 * \since v.5.5.24
 		 */
 		[[nodiscard]]
 		event_queue_t *
@@ -147,8 +141,7 @@ class SO_5_TYPE internal_env_iface_t
 		 * The value \a queue should be exactly the value returned from
 		 * previous call to event_queue_on_bind().
 		 *
-		 * \since
-		 * v.5.5.24
+		 * \since v.5.5.24
 		 */
 		void
 		event_queue_on_unbind(
@@ -194,8 +187,7 @@ safe_get_lock_factory( so_5::environment_t & env, Disp_Params & params )
  * A call to default_lock_factory() will return appropriate lock_factory
  * for MPSC or MPMC queues.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 inline so_5::disp::mpsc_queue_traits::lock_factory_t
 default_lock_factory(
@@ -223,8 +215,7 @@ safe_get_lock_factory( so_5::environment_t & env, Disp_Params & params )
  * A call to default_lock_factory() will return appropriate lock_factory
  * for MPSC or MPMC queues.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 inline so_5::disp::mpmc_queue_traits::lock_factory_t
 default_lock_factory(
@@ -245,8 +236,7 @@ default_lock_factory(
  * If an exception is caught by catch(...) statement then an instance
  * of so_5::exception_t will be thrown instead of caught exception.
  *
- * \since
- * v.5.5.24.3
+ * \since v.5.5.24.3
  */
 template< typename Init_Fn >
 void

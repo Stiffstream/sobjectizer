@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \file
  * \brief Reusable tools for run-time monitoring of thread-pool-like dispatchers.
@@ -34,8 +33,7 @@ namespace thread_pool_stats {
 namespace stats = so_5::stats;
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Description of one event queue.
  */
@@ -52,8 +50,7 @@ struct queue_description_t
 	};
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief A holder of one event queue information block.
  *
@@ -89,8 +86,7 @@ struct queue_description_holder_t : private atomic_refcounted_t
 	};
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Typedef for smart pointer to queue_description.
  */
@@ -98,8 +94,7 @@ using queue_description_holder_ref_t =
 		intrusive_ptr_t< queue_description_holder_t >;
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Helper function for creating queue_description_holder object.
  */
@@ -122,8 +117,7 @@ make_queue_desc_holder(
 	}
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Helper function for creating queue_description_holder object.
  *
@@ -148,8 +142,7 @@ make_queue_desc_holder(
 	}
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief An interface of collector of information about thread-pool-like
  * dispatcher state.
@@ -186,8 +179,7 @@ class stats_consumer_t
 	};
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief An interface of supplier of information about thread-pool-like
  * dispatcher state.
@@ -206,8 +198,7 @@ class stats_supplier_t
 	};
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Type of data source for thread-pool-like dispatchers.
  */
@@ -296,8 +287,7 @@ class data_source_t : public stats::source_t
 	private :
 		/*!
 		 * \brief Activity stats for a particular work thread.
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 */
 		struct wt_activity_info_t
 			{
@@ -314,8 +304,7 @@ class data_source_t : public stats::source_t
 
 		/*!
 		 * \brief Type of storage for work thread activity info.
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 */
 		using wt_activity_info_container_t =
 				std::vector< wt_activity_info_t >;
@@ -333,8 +322,7 @@ class data_source_t : public stats::source_t
 		 * This container is stored in data_source itself and will
 		 * be reused on each distribution cycle.
 		 *
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 */
 		wt_activity_info_container_t m_wt_activity;
 

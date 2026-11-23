@@ -354,8 +354,7 @@ class SO_5_TYPE state_t final
 		operator==( const state_t & state ) const noexcept;
 
 		/*!
-		 * \since
-		 * v.5.5.20.1
+		 * \since v.5.5.20.1
 		 */
 		bool
 		operator!=( const state_t & state ) const noexcept

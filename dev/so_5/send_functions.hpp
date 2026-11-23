@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.1
+ * \since v.5.5.1
  *
  * \brief Implementation of free functions send/send_delayed.
  */
@@ -146,8 +145,7 @@ namespace impl
 } /* namespace impl */
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \brief Implementation details for send-family and request_future/value helper functions.
  */
@@ -174,8 +172,7 @@ arg_to_env( const so_5::mchain_t & chain ) { return chain->environment(); }
 } /* namespace send_functions_details */
 
 /*!
- * \since
- * v.5.5.1
+ * \since v.5.5.1
  *
  * \brief A utility function for creating and delivering a message or a signal.
  *
@@ -257,8 +254,7 @@ send( Target && to, Args&&... args )
 	};
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Target, typename Message >
 typename std::enable_if< !is_signal< Message >::value >::type
@@ -291,8 +287,7 @@ send( Target && to, mhood_t< Message > what )
 	};
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Target, typename Message >
 typename std::enable_if< is_signal< Message >::value >::type
@@ -327,8 +322,7 @@ send( Target && to, mhood_t< Message > /*what*/ )
  * \attention
  * An attempt to call this function for empty message_holder object is UB.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Target,
@@ -363,8 +357,7 @@ send(
  * \tparam Target can be so_5::agent_t or so_5::mchain_t.
  * \tparam Args list of arguments for Message's constructor.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Message, typename Target, typename... Args >
 void
@@ -439,8 +432,7 @@ send_delayed(
  * \attention
  * Value of \a pause should be non-negative.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Target, typename Message >
 typename std::enable_if< !message_payload_type<Message>::is_signal >::type
@@ -500,8 +492,7 @@ send_delayed(
  * \attention
  * Value of \a pause should be non-negative.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Target, typename Message >
 typename std::enable_if< message_payload_type<Message>::is_signal >::type
@@ -547,8 +538,7 @@ send_delayed(
  * \attention
  * An attempt to call this function for empty message_holder object is UB.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Target,
@@ -589,8 +579,7 @@ send_delayed(
  * \tparam Target can be so_5::agent_t or so_5::mchain_t.
  * \tparam Args list of arguments for Message's constructor.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Message, typename Target, typename... Args >
 [[nodiscard]] timer_id_t
@@ -678,8 +667,7 @@ send_periodic(
  * \attention
  * Values of \a pause and \a period should be non-negative.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Target, typename Message >
 [[nodiscard]] typename std::enable_if< !is_signal< Message >::value, timer_id_t >::type
@@ -756,8 +744,7 @@ send_periodic(
  * \attention
  * Values of \a pause and \a period should be non-negative.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Target, typename Message >
 [[nodiscard]] typename std::enable_if< is_signal< Message >::value, timer_id_t >::type
@@ -807,8 +794,7 @@ send_periodic(
  * \attention
  * An attempt to call this function for empty message_holder object is UB.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Target,

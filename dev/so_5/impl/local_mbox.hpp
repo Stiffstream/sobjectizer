@@ -42,8 +42,7 @@ namespace local_mbox_details
 // subscriber_adaptive_container_t
 //
 /*!
- * \since
- * v.5.5.12
+ * \since v.5.5.12
  *
  * \brief A special container for holding subscriber_info objects.
  *
@@ -591,8 +590,7 @@ public :
 //
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \brief A coolection of data required for local mbox implementation.
  */
@@ -613,8 +611,7 @@ struct data_t
 		default_rw_spinlock_t m_lock;
 
 		/*!
-		 * \since
-		 * v.5.4.0
+		 * \since v.5.4.0
 		 *
 		 * \brief Map from message type to subscribers.
 		 */
@@ -634,8 +631,7 @@ struct data_t
 
 //! A template with implementation of local mbox.
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \tparam Tracing_Base base class with implementation of message
  * delivery tracing methods.
@@ -907,8 +903,7 @@ class local_mbox_template
 		 * Checks mutability flag and throws an exception if message is
 		 * a mutable one.
 		 *
-		 * \since
-		 * v.5.5.19
+		 * \since v.5.5.19
 		 */
 		void
 		ensure_immutable_message(
@@ -925,8 +920,7 @@ class local_mbox_template
 	};
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \brief Alias for local mbox without message delivery tracing.
  */
@@ -934,8 +928,7 @@ using local_mbox_without_tracing =
 	local_mbox_template< msg_tracing_helpers::tracing_disabled_base >;
 
 /*!
- * \since
- * v.5.5.9
+ * \since v.5.5.9
  *
  * \brief Alias for local mbox with message delivery tracing.
  */

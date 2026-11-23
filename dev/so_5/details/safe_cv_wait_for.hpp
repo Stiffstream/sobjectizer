@@ -7,8 +7,7 @@
  * \brief Helpers for safe calls to condition_variable::wait_for with
  * big timeout intervals.
  *
- * \since
- * v.5.7.2
+ * \since v.5.7.2
  */
 
 #if !defined( SO_5_DETAILS_SAFE_CV_WAIT_FOR_HPP )

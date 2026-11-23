@@ -6,8 +6,7 @@
  * \file
  * \brief Basic part of coop_repository functionality.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 #include <so_5/impl/coop_repository_basis.hpp>
 
@@ -31,8 +30,7 @@ namespace impl
 /*!
  * \brief A type of special coop that will be used as the root coop.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class coop_repository_basis_t::root_coop_t final : public coop_t
 	{
@@ -276,8 +274,7 @@ coop_repository_basis_t::query_stats()
 namespace
 {
 	/*!
-	 * \since
-	 * v.5.2.3
+	 * \since v.5.2.3
 	 *
 	 * \brief Special guard to increment and decrement cooperation
 	 * usage counters.

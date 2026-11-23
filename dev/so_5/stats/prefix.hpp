@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief A type for storing prefix of data_source name.
  */

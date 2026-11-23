@@ -33,8 +33,7 @@ namespace active_obj
 /*!
  * \brief Alias for namespace with traits of event queue.
  *
- * \since
- * v.5.5.10
+ * \since v.5.5.10
  */
 namespace queue_traits = so_5::disp::mpsc_queue_traits;
 
@@ -44,8 +43,7 @@ namespace queue_traits = so_5::disp::mpsc_queue_traits;
 /*!
  * \brief Parameters for active object dispatcher.
  *
- * \since
- * v.5.5.10
+ * \since v.5.5.10
  */
 class disp_params_t
 	:	public so_5::disp::reuse::work_thread_activity_tracking_flag_mixin_t< disp_params_t >
@@ -127,8 +125,7 @@ class dispatcher_handle_maker_t;
 //
 
 /*!
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  *
  * \brief A handle for %active_obj dispatcher.
  */
@@ -189,8 +186,7 @@ auto coop = env.make_coop(
 	disp->binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 SO_5_FUNC dispatcher_handle_t
 make_dispatcher(
@@ -217,8 +213,7 @@ auto coop = env.make_coop(
 	disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(
@@ -244,8 +239,7 @@ auto coop = env.make_coop(
 	disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(

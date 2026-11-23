@@ -3,10 +3,9 @@
 */
 
 /*!
- * \since
- * v.5.3.0
+ * \since v.5.3.0
  *
- * \file 
+ * \file
  * \brief Detection of compiler version and absence of various features.
  */
 

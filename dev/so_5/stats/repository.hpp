@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Interfaces of data source and data sources repository.
  */
@@ -31,8 +30,7 @@ namespace stats
 {
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief An interface of data source.
  */
@@ -64,8 +62,7 @@ class SO_5_TYPE source_t
 	};
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief An interface of data sources repository.
  */
@@ -141,8 +138,7 @@ class SO_5_TYPE repository_t
  * It allows to deregister data-source before the destructor
  * of data source will be called.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Data_Source >
 class auto_registered_source_holder_t

@@ -303,8 +303,7 @@ append_dummy_limit_for_state_timeout_msg(
  *
  * Throws if there is a duplicate in the \a original_descriptions.
  *
- * \since
- * v.5.7.1
+ * \since v.5.7.1
  */
 [[nodiscard]]
 inline std::tuple<

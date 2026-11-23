@@ -7,8 +7,7 @@
  * \brief A demand queue for dispatcher with one common working
  * thread and support of demands priority.
  *
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  */
 
 #if !defined( SO_5_DISP_PRIO_ONE_THREAD_STRICTLY_ORDERED_IMPL_DEMAND_QUEUE_HPP )

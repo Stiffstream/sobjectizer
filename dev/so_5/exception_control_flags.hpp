@@ -16,8 +16,7 @@ namespace so_5
 /*!
  * \brief Type that indicates that exceptions are enabled.
  *
- * \since
- * v.5.7.3
+ * \since v.5.7.3
  */
 struct exceptions_enabled_t {};
 
@@ -31,8 +30,7 @@ struct exceptions_enabled_t {};
  * so_5::close_drop_content( so_5::exceptions_enabled, ch );
  * \endcode
  *
- * \since
- * v.5.7.3
+ * \since v.5.7.3
  */
 inline constexpr exceptions_enabled_t exceptions_enabled{};
 
@@ -40,8 +38,7 @@ inline constexpr exceptions_enabled_t exceptions_enabled{};
  * \brief Type that indicates that an exception leads to the termination of
  * the whole application.
  *
- * \since
- * v.5.7.3
+ * \since v.5.7.3
  */
 struct terminate_if_throws_t {};
 
@@ -69,8 +66,7 @@ struct terminate_if_throws_t {};
  * };
  * \endcode
  *
- * \since
- * v.5.7.3
+ * \since v.5.7.3
  */
 inline constexpr terminate_if_throws_t terminate_if_throws;
 
@@ -80,8 +76,7 @@ namespace details
 /*!
  * \brief Metafunction that tells is exceptions enabled or not.
  *
- * \since
- * v.5.7.3
+ * \since v.5.7.3
  */
 template< typename Flag >
 struct should_terminate_if_throws_t;

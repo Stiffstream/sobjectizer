@@ -29,8 +29,7 @@ namespace push_event_impl
 #endif
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Helper class to rollback message count change in
  * case of an exception.

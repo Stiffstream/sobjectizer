@@ -221,8 +221,7 @@ struct execution_demand_t;
 // demand_handler_pfn_t
 //
 /*!
- * \since
- * v.5.2.0
+ * \since v.5.2.0
  *
  * \brief Demand handler prototype.
  */
@@ -234,8 +233,7 @@ using demand_handler_pfn_t = void (*)(
 // execution_demand_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A description of event execution demand.
  */
@@ -279,8 +277,7 @@ struct execution_demand_t
 		{}
 
 	/*!
-	 * \since
-	 * v.5.5.8
+	 * \since v.5.5.8
 	 *
 	 * \brief Helper method to simplify demand execution.
 	 */

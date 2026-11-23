@@ -7,8 +7,7 @@
  * \brief Functions for creating and binding of the dispatcher with
  * dedicated threads per priority.
  *
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  */
 
 #include <so_5/disp/prio_dedicated_threads/one_per_prio/pub.hpp>
@@ -75,8 +74,7 @@ send_thread_activity_stats(
  * \brief An actual implementation of dispatcher with dedicated thread
  * for every priority in form of a template class.
  *
- * \since
- * v.5.5.8, v.5.5.18, v.5.6.0
+ * \since v.5.5.8, v.5.5.18, v.5.6.0
  */
 template< typename Work_Thread >
 class dispatcher_template_t final : public disp_binder_t
@@ -152,8 +150,7 @@ class dispatcher_template_t final : public disp_binder_t
 		/*!
 		 * \brief Data source for run-time monitoring of whole dispatcher.
 		 *
-		 * \since
-		 * v.5.5.8
+		 * \since v.5.5.8
 		 */
 		class disp_data_source_t final : public stats::source_t
 			{

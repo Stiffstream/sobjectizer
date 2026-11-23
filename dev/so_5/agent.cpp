@@ -181,8 +181,7 @@ namespace
 {
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  */
 std::string
@@ -525,8 +524,7 @@ namespace {
 #endif
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A special object for the state in which agent is awaiting
  * for deregistration after unhandled exception.
@@ -537,8 +535,7 @@ const state_t awaiting_deregistration_state(
 		nullptr, "<AWAITING_DEREGISTRATION_AFTER_UNHANDLED_EXCEPTION>" );
 
 /*!
- * \since
- * v.5.5.21
+ * \since v.5.5.21
  *
  * \brief A special object to be used as state for make subscriptions
  * for deadletter handlers.
@@ -1578,8 +1575,7 @@ namespace {
  * \brief A helper function to select actual demand handler in
  * dependency of message kind.
  *
- * \since
- * v.5.5.23
+ * \since v.5.5.23
  */
 inline demand_handler_pfn_t
 select_demand_handler_for_message(

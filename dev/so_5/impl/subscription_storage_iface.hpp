@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \file
  * \brief An interface of subscription storage.
@@ -35,8 +34,7 @@ namespace impl
 // event_handler_data_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief Information about event_handler and its properties.
  */
@@ -48,8 +46,7 @@ struct event_handler_data_t
 		thread_safety_t m_thread_safety;
 		//! Kind of this event handler.
 		/*!
-		 * \since
-		 * v.5.7.0
+		 * \since v.5.7.0
 		 */
 		event_handler_kind_t m_kind;
 
@@ -64,8 +61,7 @@ struct event_handler_data_t
 	};
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Common stuff for various subscription storage implementations.
  */
@@ -73,8 +69,7 @@ namespace subscription_storage_common
 {
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief An information about one subscription.
  */
@@ -110,16 +105,14 @@ struct subscr_info_t
 	};
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Type of vector with subscription information.
  */
 using subscr_info_vector_t = std::vector< subscr_info_t >;
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief A helper function for creating subscription description.
  */
@@ -140,8 +133,7 @@ make_subscription_description(
 } /* namespace subscription_storage_common */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief An interface of subscription storage
  *

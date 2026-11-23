@@ -112,8 +112,7 @@ coop_impl_t::do_add_agent(
 namespace
 {
 	/*!
-	 * \since
-	 * v.5.2.3
+	 * \since v.5.2.3
 	 *
 	 * \brief Helper function for notificator addition.
 	 */

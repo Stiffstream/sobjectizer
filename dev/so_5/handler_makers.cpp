@@ -6,8 +6,7 @@
  * \file
  * \brief Implementation of some parts of handler makers which can't be inline.
  *
- * \since
- * v.5.5.23
+ * \since v.5.5.23
  */
 
 #include <so_5/handler_makers.hpp>

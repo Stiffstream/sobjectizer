@@ -147,8 +147,7 @@ class data_source_t final
  * of that class as dispatcher binder (this avoids creation of small
  * binder objects).
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Work_Thread >
 class actual_dispatcher_t final : public disp_binder_t
@@ -218,8 +217,7 @@ class actual_dispatcher_t final : public disp_binder_t
 		Work_Thread m_work_thread;
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Count of agents bound to this dispatcher.
 		 */
@@ -228,8 +226,7 @@ class actual_dispatcher_t final : public disp_binder_t
 		/*!
 		 * \brief Data source for run-time monitoring.
 		 *
-		 * \since
-		 * v.5.5.4, v.5.6.0
+		 * \since v.5.5.4, v.5.6.0
 		 */
 		stats::auto_registered_source_holder_t< data_source_t< Work_Thread > >
 				m_data_source;

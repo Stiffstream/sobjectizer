@@ -5,8 +5,7 @@
 /*!
  * \file
  * \brief Various traits for MPMC queues.
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 
 #if !defined( SO_5_DISP_MPMC_QUEUE_TRAITS_HPP )
@@ -31,8 +30,8 @@ namespace mpmc_queue_traits {
 /*!
  * \brief An interface for somethine like condition variable for
  * waiting on MPMC queue lock.
- * \since
- * v.5.5.11
+ *
+ * \since v.5.5.11
  */
 class SO_5_TYPE condition_t
 	{
@@ -71,8 +70,8 @@ class SO_5_TYPE condition_t
 //
 /*!
  * \brief Alias of unique_ptr for condition.
- * \since
- * v.5.5.11
+ *
+ * \since v.5.5.11
  */
 using condition_unique_ptr_t = std::unique_ptr< condition_t >;
 
@@ -81,8 +80,8 @@ using condition_unique_ptr_t = std::unique_ptr< condition_t >;
 //
 /*!
  * \brief An interface for lock for MPMC queue.
- * \since
- * v.5.5.11
+ *
+ * \since v.5.5.11
  */
 class SO_5_TYPE lock_t
 	{
@@ -113,8 +112,8 @@ class SO_5_TYPE lock_t
 //
 /*!
  * \brief An alias for unique_ptr for lock.
- * \since
- * v.5.5.11
+ *
+ * \since v.5.5.11
  */
 using lock_unique_ptr_t = std::unique_ptr< lock_t >; 
 
@@ -123,8 +122,8 @@ using lock_unique_ptr_t = std::unique_ptr< lock_t >;
 //
 /*!
  * \brief Type of lock factory.
- * \since
- * v.5.5.11
+ *
+ * \since v.5.5.11
  */
 using lock_factory_t = std::function< lock_unique_ptr_t() >;
 
@@ -134,8 +133,8 @@ using lock_factory_t = std::function< lock_unique_ptr_t() >;
 /*!
  * \brief Default timeout used by combined_lock for waiting on spinlock
  * before switching to mutex-based locking scheme.
- * \since
- * v.5.5.11
+ *
+ * \since v.5.5.11
  */
 inline std::chrono::high_resolution_clock::duration
 default_combined_lock_waiting_time()
@@ -162,8 +161,7 @@ default_combined_lock_waiting_time()
 				} ) );
 	\endcode
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 SO_5_FUNC lock_factory_t
 combined_lock_factory(
@@ -189,8 +187,7 @@ combined_lock_factory(
 				} ) );
 	\endcode
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 inline lock_factory_t
 combined_lock_factory()
@@ -216,8 +213,7 @@ combined_lock_factory()
 				} ) );
 	\endcode
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 SO_5_FUNC lock_factory_t
 simple_lock_factory();
@@ -227,8 +223,7 @@ simple_lock_factory();
 //
 /*!
  * \brief Container for storing parameters for MPMC queue.
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 class queue_params_t
 	{
@@ -318,8 +313,7 @@ class queue_params_t
 				);
 		 * \endcode
 		 *
-		 * \since
-		 * v.5.5.16
+		 * \since v.5.5.16
 		 */
 		queue_params_t &
 		next_thread_wakeup_threshold( std::size_t value )
@@ -330,8 +324,7 @@ class queue_params_t
 
 		/*!
 		 * \brief Getter for thread wakeup threshold value.
-		 * \since
-		 * v.5.5.16
+		 * \since v.5.5.16
 		 */
 		std::size_t
 		next_thread_wakeup_threshold() const
@@ -347,8 +340,7 @@ class queue_params_t
 		 * \brief Threshold for wake up next working thread if there are
 		 * non-empty queues.
 		 *
-		 * \since
-		 * v.5.5.16
+		 * \since v.5.5.16
 		 */
 		std::size_t m_next_thread_wakeup_threshold;
 	};

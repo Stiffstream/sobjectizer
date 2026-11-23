@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \file
  * \brief A collector for agent tuning options.

@@ -6,8 +6,7 @@
  * \file
  * \brief Interface of manager for default locks for event queues.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 
 #if !defined( SO_5_QUEUE_LOCKS_DEFAULTS_MANAGER_HPP )
@@ -29,8 +28,7 @@ namespace so_5 {
 /*!
  * \brief A base class for manager of default locks for event queues.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 class SO_5_TYPE queue_locks_defaults_manager_t
 	{
@@ -63,8 +61,7 @@ class SO_5_TYPE queue_locks_defaults_manager_t
 /*!
  * \brief An alias of unique_ptr for queue_locks_defaults_manager.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 using queue_locks_defaults_manager_unique_ptr_t =
 	std::unique_ptr< queue_locks_defaults_manager_t >;
@@ -76,8 +73,7 @@ using queue_locks_defaults_manager_unique_ptr_t =
  * \brief A factory for queue_locks_defaults_manager with
  * generators for simple locks.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 SO_5_FUNC queue_locks_defaults_manager_unique_ptr_t
 make_defaults_manager_for_simple_locks();
@@ -89,8 +85,7 @@ make_defaults_manager_for_simple_locks();
  * \brief A factory for queue_locks_defaults_manager with
  * generators for combined locks.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 SO_5_FUNC queue_locks_defaults_manager_unique_ptr_t
 make_defaults_manager_for_combined_locks();

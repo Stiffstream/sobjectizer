@@ -27,8 +27,7 @@ namespace details
 {
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A special selector for %mhood_t implementations.
  */
@@ -43,8 +42,7 @@ enum class mhood_type_t
 };
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A type to be used as a base for %mhood_t implementation.
  */
@@ -53,8 +51,7 @@ class mhood_base_t
 {};
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A special base for the case when message type is derived
  * from %message_t.
@@ -92,8 +89,7 @@ public :
 
 	//! Create a holder for this message.
 	/*!
-	 * \since
-	 * v.5.6.0
+	 * \since v.5.6.0
 	 */
 	template<
 		message_ownership_t Ownership = message_ownership_t::autodetected >
@@ -121,8 +117,7 @@ private :
 };
 
 /*!
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  *
  * \brief A special base for the case when message type is derived
  * from %message_t.
@@ -188,8 +183,7 @@ public :
 
 	//! Create a holder for this message.
 	/*!
-	 * \since
-	 * v.5.6.0
+	 * \since v.5.6.0
 	 */
 	template<
 		message_ownership_t Ownership = message_ownership_t::autodetected >
@@ -213,8 +207,7 @@ private :
 };
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A special base for the case when message type is derived
  * from %message_t.
@@ -232,8 +225,7 @@ public :
 };
 
 /*!
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  *
  * \brief A special base for the case when message type is derived
  * from %message_t.
@@ -251,8 +243,7 @@ public :
 };
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A special base for the case when message type is not
  * related to %message_t.
@@ -290,8 +281,7 @@ public :
 
 	//! Create a holder for this message.
 	/*!
-	 * \since
-	 * v.5.6.0
+	 * \since v.5.6.0
 	 */
 	template<
 		message_ownership_t Ownership = message_ownership_t::autodetected >
@@ -316,8 +306,7 @@ private :
 };
 
 /*!
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  *
  * \brief A special base for the case when message type is not
  * related to %message_t.
@@ -390,8 +379,7 @@ public :
 
 	//! Create a holder for this message.
 	/*!
-	 * \since
-	 * v.5.6.0
+	 * \since v.5.6.0
 	 */
 	template<
 		message_ownership_t Ownership = message_ownership_t::autodetected >
@@ -416,8 +404,7 @@ private :
 };
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A special selector of message hood type.
  */
@@ -435,8 +422,7 @@ struct mhood_type_detector
 /*!
  * \brief A special detector of message immutability/mutability.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename T >
 struct mhood_mutability_detector
@@ -448,8 +434,7 @@ struct mhood_mutability_detector
 /*!
  * \brief Just a useful typename for base type of mhood implementation.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Msg >
 using actual_mhood_base_type = mhood_base_t<
@@ -460,8 +445,7 @@ using actual_mhood_base_type = mhood_base_t<
 } /* namespace details */
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A message wrapped to be used as type of argument for
  * event handlers.
@@ -590,8 +574,7 @@ public :
 	}
  * \endcode
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename M >
 typename std::enable_if< !is_signal<M>::value, mhood_t< immutable_msg< M > > >::type
@@ -612,8 +595,7 @@ to_immutable( mhood_t< mutable_msg<M> > /*msg*/ )
 	}
 
 /*!
- * \since
- * v.5.5.14
+ * \since v.5.5.14
  *
  * \brief A special case for %mhood_t to prevent usage of %mhood_t as wrapper
  * for %user_type_message_t<T>.
@@ -624,8 +606,7 @@ class mhood_t< user_type_message_t< M > >;
 /*!
  * \brief A short name for message hood for mutable message.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename M >
 using mutable_mhood_t = mhood_t< mutable_msg<M> >;

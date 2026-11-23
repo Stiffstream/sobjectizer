@@ -5,9 +5,8 @@
 /*!
  * \file
  * \brief Type of smart handle to coop.
- * 
- * \since
- * v.5.6.0
+ *
+ * \since v.5.6.0
  */
 
 #if !defined( SO_5_COOP_HANDLE_HPP )
@@ -81,8 +80,7 @@ to_shptr_noexcept( const coop_handle_t & ) noexcept;
  * e.g. do not point to any coop. Or it can be not-empty. In that case
  * coop_handle_t is very similar to std::weak_ptr.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class coop_handle_t
 	{
@@ -195,8 +193,7 @@ namespace low_level_api
  * \attention
  * This is a part of low-level SObjectizer's API.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 [[nodiscard]]
 inline coop_shptr_t
@@ -222,8 +219,7 @@ to_shptr( const coop_handle_t & handle )
  * \attention
  * This is a part of low-level SObjectizer's API.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 [[nodiscard]]
 inline coop_shptr_t

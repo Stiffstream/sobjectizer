@@ -5,8 +5,7 @@
 /*!
  * \file
  * \brief Helper functions for working with threads.
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 
 #if !defined( SO_5_THREAD_HELPER_FUNCTIONS_HPP )
@@ -24,8 +23,7 @@ namespace thread_auto_join_details {
  *
  * \attention This is Moveable class, not Copyable.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< std::size_t N >
 class auto_joiner_t
@@ -82,8 +80,7 @@ class auto_joiner_t
 /*!
  * \brief Helper for filling auto_joiner object.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename Joiner >
 void
@@ -95,8 +92,7 @@ add_to_joiner( Joiner & to, std::size_t index, std::thread & t )
 /*!
  * \brief Helper for filling auto_joiner object.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename Joiner, typename... Tail >
 void
@@ -126,8 +122,7 @@ add_to_joiner(
 	...
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename... Tail >
 thread_auto_join_details::auto_joiner_t< 1 + sizeof...(Tail) >

@@ -6,8 +6,7 @@
  * \file
  * \brief Helper class for calculating remaining time.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 
 #if !defined( SO_5_REMAINING_TIME_COUNTER_HPP )
@@ -33,8 +32,7 @@ namespace details {
 	while( time_counter );
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 class remaining_time_counter_t
 	{

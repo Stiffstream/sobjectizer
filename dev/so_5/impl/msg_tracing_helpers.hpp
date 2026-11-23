@@ -49,8 +49,7 @@ using namespace so_5::details::ios_helpers;
 /*!
  * \brief An actual implementation of trace data interface.
  *
- * \since
- * v.5.5.22
+ * \since v.5.5.22
  */
 class SO_5_TYPE actual_trace_data_t : public so_5::msg_tracing::trace_data_t
 	{

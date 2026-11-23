@@ -348,8 +348,7 @@ class dispatcher_t final
 		agent_map_t m_agents;
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Data source for the run-time monitoring.
 		 */
@@ -420,8 +419,7 @@ class dispatcher_t final
 			}
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Helper method for casting to stats_supplier-object.
 		 */
@@ -432,8 +430,7 @@ class dispatcher_t final
 			}
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Implementation of stats_supplier-related stuff.
 		 */
