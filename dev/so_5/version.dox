@@ -2,6 +2,23 @@
 
 \page so_5__version so_5: Version History
 
+\section so_5__5_8_7 5.8.7 "Artesonraju"
+
+Support for C++20 coroutines:
+
+- namespace so_5::cpp_coro;
+- class template so_5::cpp_coro::task_t;
+- interface so_5::cpp_coro::scheduler_t and standard implementation
+so_5::cpp_coro::this_thread_scheduler_t;
+- asynchronous version of `select` function: so_5::cpp_coro::select;
+- async event-handlers for agents (every async event-handler has to
+return so_5::cpp_coro::task_t<void>);
+- new method so_5::agent_t::so_evt_async_start.
+
+A new namespace so_5::mchain_as_direct_mbox with helpers
+so_5::mchain_as_direct_mbox::use_mchain and
+so_5::mchain_as_direct_mbox::as_mchain.
+
 \section so_5__5_8_6 5.8.6 "Salin"
 
 The most significant change is the removal of MxxRu build files. Since this
