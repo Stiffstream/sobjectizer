@@ -101,13 +101,13 @@ class redirecting_wrapper_t final
 		void
 		drop_delivery_filter(
 			const std::type_index & /*msg_type*/,
-			abstract_message_sink_t & /*subscriber*/ ) noexcept
+			abstract_message_sink_t & /*subscriber*/ ) noexcept override
 			{
 				// Nothing to do.
 			}
 
 		so_5::environment_t &
-		environment() const noexcept
+		environment() const noexcept override
 			{
 				return m_chain->environment();
 			}
