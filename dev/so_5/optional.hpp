@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.22
+ * \since v.5.5.22
  *
  * \brief Definition of optional type.
  */

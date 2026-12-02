@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Interfaces of data source and data sources repository.
  */

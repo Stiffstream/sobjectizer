@@ -57,16 +57,14 @@ class so_quick_environment_t : public so_5::environment_t
 } /* namespace impl */
 
 /*!
- * \since
- * v.5.3.0
+ * \since v.5.3.0
  *
  * \brief Generic type for a simple SObjectizer-initialization function.
  */
 using generic_simple_init_t = std::function< void(so_5::environment_t &) >;
 
 /*!
- * \since
- * v.5.3.0
+ * \since v.5.3.0
  *
  * \brief Generic type for a simple SO Environment paramenters tuning function.
  */

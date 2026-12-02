@@ -6,8 +6,7 @@
  * \file
  * \brief Private interface for a coop.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 
 #if !defined( SO_5_IMPL_COOP_PRIVATE_IFACE_HPP )
@@ -25,8 +24,7 @@ namespace impl
 // coop_private_iface_t
 //
 /*!
- * \since
- * v.5.2.3
+ * \since v.5.2.3
  *
  * \brief A special class for accessing private members of agent_coop.
  */

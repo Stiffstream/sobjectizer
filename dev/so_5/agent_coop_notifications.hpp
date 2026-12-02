@@ -3,8 +3,7 @@
 */
 
 /*!
-	\since
-	v.5.2.3 
+	\since v.5.2.3
 
 	\file
 	\brief Agent cooperation notifications definition.
@@ -29,8 +28,7 @@ namespace so_5
 // msg_coop_registered
 //
 /*!
- * \since
- * v.5.2.3
+ * \since v.5.2.3
  *
  * \brief Message about cooperation registration completion.
  */
@@ -54,8 +52,7 @@ struct SO_5_TYPE msg_coop_registered : public message_t
 // msg_coop_deregistered
 //
 /*!
- * \since
- * v.5.2.3
+ * \since v.5.2.3
  *
  * \brief Message about cooperation deregistration completion.
  */
@@ -82,8 +79,7 @@ struct SO_5_TYPE msg_coop_deregistered : public message_t
 // make_coop_reg_notificator
 //
 /*!
- * \since
- * v.5.2.3
+ * \since v.5.2.3
  *
  * \brief Create notificator about cooperation registration completion.
  *
@@ -124,8 +120,7 @@ make_coop_reg_notificator(
 // make_coop_dereg_notificator
 //
 /*!
- * \since
- * v.5.2.3
+ * \since v.5.2.3
  *
  * \brief Create notificator about cooperation deregistration completion.
  *

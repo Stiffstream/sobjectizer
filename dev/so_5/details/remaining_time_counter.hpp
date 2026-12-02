@@ -6,8 +6,7 @@
  * \file
  * \brief Helper class for calculating remaining time.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 
 #if !defined( SO_5_REMAINING_TIME_COUNTER_HPP )
@@ -33,14 +32,15 @@ namespace details {
 	while( time_counter );
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 class remaining_time_counter_t
 	{
+	public:
 		using time_point = std::chrono::steady_clock::time_point;
 		using duration = std::chrono::steady_clock::duration;
 
+	private:
 		/*!
 		 * \note This member in not declared as const to allow reassignment
 		 * for remaining_time_counter_t object. Like in such cases:
@@ -58,6 +58,10 @@ class remaining_time_counter_t
 		 * \endcode
 		 */
 		time_point m_last_time;
+
+		/*!
+		 * \brief How many time remains.
+		 */
 		duration m_remaining;
 
 	public :
@@ -66,17 +70,30 @@ class remaining_time_counter_t
 			,	m_remaining{ remaining }
 			{}
 
+		/*!
+		 * \brief Update at manually specified time point.
+		 *
+		 * \since v.5.8.7
+		 */
 		void
-		update()
+		update( time_point when )
 			{
-				const auto now = std::chrono::steady_clock::now();
-				const auto elapsed = now - m_last_time;
-				m_last_time = now;
+				const auto elapsed = when - m_last_time;
+				m_last_time = when;
 
 				if( elapsed < m_remaining )
 					m_remaining -= elapsed;
 				else
 					m_remaining = duration::zero();
+			}
+
+		/*!
+		 * \brief Update with automatic detection of the current time.
+		 */
+		void
+		update()
+			{
+				this->update( std::chrono::steady_clock::now() );
 			}
 
 		duration
@@ -86,6 +103,32 @@ class remaining_time_counter_t
 		 * \return true if m_remaining is greater than duration::zero().
 		 */
 		operator bool() const { return duration::zero() < m_remaining; }
+	};
+
+//
+// fake_remaining_time_counter_t
+//
+/// A helper class that repeats API of remaining_time_counter_t but does
+/// nothing.
+class fake_remaining_time_counter_t
+	{
+	public :
+		using time_point = remaining_time_counter_t::time_point;
+		using duration = remaining_time_counter_t::duration;
+
+		fake_remaining_time_counter_t( duration /*remaining*/ )
+			{}
+
+		void
+		update() {}
+
+		duration
+		remaining() const { return duration::max(); }
+
+		/*!
+		 * @note always return `true`.
+		 */
+		operator bool() const { return true; }
 	};
 
 } /* namespace details */

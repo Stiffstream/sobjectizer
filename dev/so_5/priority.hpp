@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Definition of priority type.
  */
@@ -20,8 +19,7 @@
 namespace so_5 {
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Definition of supported priorities.
  */
@@ -40,8 +38,7 @@ enum class priority_t : unsigned char
 	};
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Helper function for conversion from priority to size_t.
  */
@@ -52,8 +49,7 @@ to_size_t( priority_t priority )
 	}
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Helper function for conversion from size_t to priority.
  *
@@ -90,16 +86,14 @@ const priority_t p7 = priority_t::p7;
  */
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Default priority value.
  */
 const priority_t default_priority = p0;
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Total count of priorities.
  */
@@ -108,8 +102,7 @@ const unsigned int total_priorities_count =
 	static_cast< unsigned int >( p0 ) + 1;
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Is there higher priority?
  */
@@ -117,8 +110,7 @@ inline bool
 has_next( priority_t p ) { return p != priority_t::p_max; }
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Get the next priority value.
  *
@@ -135,8 +127,7 @@ next( priority_t p )
 	}
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Is there lower priority?
  */
@@ -144,8 +135,7 @@ inline bool
 has_prev( priority_t p ) { return p != priority_t::p_min; }
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Get the previous priority value.
  *
@@ -162,8 +152,7 @@ prev( priority_t p )
 	}
 
 /*!
- * \since
- * v.5.5.8
+ * \since v.5.5.8
  *
  * \brief Does enumeration of all priorities.
  *

@@ -82,8 +82,7 @@ class SO_5_TYPE atomic_refcounted_t
 // intrusive_ptr_t
 //
 /*!
- * \since
- * v.5.2.0
+ * \since v.5.2.0
  *
  * \brief Template class for smart reference wrapper on the atomic_refcounted_t.
  *
@@ -132,10 +131,9 @@ class intrusive_ptr_t
 		}
 
 		/*!
-		 * \since
-		 * v.5.2.2
-		 *
 		 * \brief Constructor from another smart reference.
+		 *
+		 * \since v.5.2.2
 		 */
 		template< class Y >
 		intrusive_ptr_t(
@@ -147,10 +145,9 @@ class intrusive_ptr_t
 		}
 
 		/*!
-		 * \since
-		 * v.5.5.23
-		 *
 		 * \brief Constructor from unique_ptr instance.
+		 *
+		 * \since v.5.5.23
 		 */
 		template< class Y >
 		intrusive_ptr_t(
@@ -194,8 +191,7 @@ class intrusive_ptr_t
 		}
 
 		/*!
-		 * \since
-		 * v.5.2.2
+		 * \since v.5.2.2
 		 *
 		 * \brief Drop controlled object.
 		 */
@@ -206,8 +202,7 @@ class intrusive_ptr_t
 		}
 
 		/*!
-		 * \since
-		 * v.5.2.2
+		 * \since v.5.2.2
 		 *
 		 * \brief Make reference with casing to different type.
 		 */
@@ -309,8 +304,7 @@ class intrusive_ptr_t
 /*!
  * Deduction rule for C++17 compiler.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<typename T> intrusive_ptr_t(std::unique_ptr<T>) -> intrusive_ptr_t<T>;
 

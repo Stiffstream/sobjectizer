@@ -6,8 +6,7 @@
  * \file
  * \brief Interface of event_queue_hook object.
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 
 #if !defined( SO_5_EVENT_QUEUE_HOOK_HPP )
@@ -29,8 +28,7 @@ namespace so_5 {
 /*!
  * \brief A type for deleter of event_queue_hook object.
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 using event_queue_hook_deleter_fnptr_t = void (*)(event_queue_hook_t *) /*noexcept*/;
 
@@ -57,8 +55,7 @@ using event_queue_hook_deleter_fnptr_t = void (*)(event_queue_hook_t *) /*noexce
  *   for releasing any resources allocated for a custom queue created or
  *   used in on_bind() method.
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 class SO_5_TYPE event_queue_hook_t
 	{
@@ -156,8 +153,7 @@ class SO_5_TYPE event_queue_hook_t
 /*!
  * \brief Alias for unique pointer to event_queue_hook.
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 using event_queue_hook_unique_ptr_t =
 		std::unique_ptr<
@@ -184,8 +180,7 @@ using event_queue_hook_unique_ptr_t =
  * 	so_5::event_queue_hook_t::default_deleter };
  * \endcode
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 template< typename Hook_Type, typename... Args >
 event_queue_hook_unique_ptr_t
@@ -211,8 +206,7 @@ make_event_queue_hook(
  * so_5::event_queue_hook_unique_ptr_t hook{nullptr, so_5::event_queue_hook_t::default_deleter};
  * \endcode
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 [[nodiscard]]
 inline event_queue_hook_unique_ptr_t

@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \file
  * \brief Definition of various types of spinlocks.
@@ -30,8 +29,7 @@ namespace so_5
 // yield_backoff_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief An implementation of backoff object with usage of std::yield.
  */
@@ -49,8 +47,7 @@ class yield_backoff_t
 // pause_backoff_t
 //
 /*!
- * \since
- * v.5.5.22.2
+ * \since v.5.5.22.2
  *
  * \brief An implementation of backoff object using assembly instruction.
  *
@@ -80,8 +77,7 @@ class pause_backoff_t
 // spinlock_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A simple spinlock (analog of std::mutex).
  *
@@ -138,8 +134,7 @@ using default_spinlock_t = spinlock_t< pause_backoff_t >;
 // rw_spinlock_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A simple multi-readers/single-writer spinlock
  * (analog of std::shared_mutex).
@@ -237,8 +232,7 @@ using default_rw_spinlock_t = rw_spinlock_t< pause_backoff_t >;
 // read_lock_guard_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief Scoped guard for shared locks.
  */

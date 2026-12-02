@@ -6,8 +6,7 @@
  * \file
  * \brief Various stuff related to worker thread's join.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 
 #if !defined( SO_5_IMPL_THREAD_JOIN_STUFF_HPP )
@@ -35,8 +34,7 @@ namespace impl {
  * It is better to check for that error manually and throw an exception
  * if the error is detected.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline void
 ensure_join_from_different_thread(

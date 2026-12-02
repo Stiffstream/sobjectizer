@@ -41,8 +41,7 @@ namespace impl
 // mbox_core_stats_t
 //
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Statistics from mbox_core for run-time monitoring.
  */
@@ -202,8 +201,7 @@ class mbox_core_t final : private atomic_refcounted_t
 		/*!
 		 * \brief Create a custom mbox.
 		 *
-		 * \since
-		 * v.5.5.19.2
+		 * \since v.5.5.19.2
 		 */
 		[[nodiscard]]
 		mbox_t
@@ -229,8 +227,7 @@ class mbox_core_t final : private atomic_refcounted_t
 			const std::function< mbox_t() > & mbox_factory );
 
 		/*!
-		 * \since
-		 * v.5.5.13
+		 * \since v.5.5.13
 		 *
 		 * \brief Create message chain.
 		 *
@@ -244,8 +241,7 @@ class mbox_core_t final : private atomic_refcounted_t
 			const mchain_params_t & params );
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Get statistics for run-time monitoring.
 		 */
@@ -255,8 +251,7 @@ class mbox_core_t final : private atomic_refcounted_t
 		/*!
 		 * \brief Allocate an ID for a new custom mbox or mchain.
 		 *
-		 * \since
-		 * v.5.7.0
+		 * \since v.5.7.0
 		 */
 		[[nodiscard]] mbox_id_t
 		allocate_mbox_id() noexcept;
@@ -265,8 +260,7 @@ class mbox_core_t final : private atomic_refcounted_t
 		/*!
 		 * \brief Data related to message delivery tracing.
 		 *
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		outliving_reference_t< so_5::msg_tracing::holder_t > m_msg_tracing_stuff;
 
@@ -299,8 +293,7 @@ class mbox_core_t final : private atomic_refcounted_t
 		named_mboxes_dictionary_t m_named_mboxes_dictionary;
 
 		/*!
-		 * \since
-		 * v.5.4.0
+		 * \since v.5.4.0
 		 *
 		 * \brief A counter for mbox ID generation.
 		 */

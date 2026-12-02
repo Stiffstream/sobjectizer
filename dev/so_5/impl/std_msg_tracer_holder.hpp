@@ -6,8 +6,7 @@
  * \file
  * \brief Standard implementation of message tracer holder.
  *
- * \since
- * v.5.5.22
+ * \since v.5.5.22
  */
 
 #if !defined( SO_5_IMPL_STD_MSG_TRACER_HOLDER_HPP )
@@ -33,8 +32,7 @@ namespace impl {
  * This class also contains additional feature: it allows to change
  * message tracing filter.
  *
- * \since
- * v.5.5.22
+ * \since v.5.5.22
  */
 class std_holder_t : public holder_t
 	{

@@ -6,8 +6,7 @@
  * \file
  * \brief Interface of manager for default locks for event queues.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 
 #include <so_5/queue_locks_defaults_manager.hpp>

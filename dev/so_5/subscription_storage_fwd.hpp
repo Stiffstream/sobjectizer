@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \file
  * \brief Forward definitions for subscription storage related stuff.
@@ -29,8 +28,7 @@ namespace impl
 class subscription_storage_t;
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Typedef for unique pointer to subscription_storage object.
  */
@@ -40,8 +38,7 @@ using subscription_storage_unique_ptr_t =
 } /* namespace impl */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Type of subscription_storage factory.
  */

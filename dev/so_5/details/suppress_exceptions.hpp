@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.6.2
+ * \since v.5.6.2
  *
  * \file
  * \brief Helpers for invoking code with suppressing exceptions.

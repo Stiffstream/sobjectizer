@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \file
  * \brief Forward declaration for SObjectizer run-time related classes.
@@ -30,6 +29,8 @@ class layer_core_t;
 class state_switch_guard_t;
 class sinks_storage_t;
 
+struct cpp_coro_case_agent_data_t;
+
 } /* namespace impl */
 
 class abstract_message_sink_t;
@@ -53,6 +54,16 @@ class agent_demand_handler_invoker_t;
 } /* namespace impl */
 
 } /* namespace enveloped_msg */
+
+namespace mchain_as_direct_mbox {
+
+namespace impl {
+
+class redirecting_wrapper_t;
+
+} /* namespace impl */
+
+} /* namespace mchain_as_direct_mbox */
 
 namespace low_level_api {
 

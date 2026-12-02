@@ -43,8 +43,7 @@ namespace
 /*!
  * \brief Just a helper function for consequetive call to shutdown and wait.
  *
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  */
 template< class T >
 void
@@ -85,8 +84,7 @@ send_thread_activity_stats(
 /*!
  * \brief An actual interface of active group dispatcher.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class actual_dispatcher_iface_t : public basic_dispatcher_iface_t
 	{
@@ -137,8 +135,7 @@ using actual_dispatcher_iface_shptr_t =
 /*!
  * \brief Implementation of binder interface for %active_group dispatcher.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class actual_binder_t final : public disp_binder_t
 	{
@@ -182,6 +179,12 @@ class actual_binder_t final : public disp_binder_t
 			agent_t & /*agent*/ ) noexcept override
 			{
 				m_disp->release_thread_for_group( m_group_name );
+			}
+
+		bool
+		does_support_cpp_coro_suspension() const noexcept override
+			{
+				return true;
 			}
 	};
 
@@ -300,8 +303,7 @@ class dispatcher_template_t final : public actual_dispatcher_iface_t
 		/*!
 		 * \brief Data source for run-time monitoring of whole dispatcher.
 		 *
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 */
 		class disp_data_source_t final : public stats::source_t
 			{
@@ -408,8 +410,7 @@ class dispatcher_template_t final : public actual_dispatcher_iface_t
 		/*!
 		 * \brief Data source for run-time monitoring.
 		 *
-		 * \since
-		 * v.5.5.4, v.5.6.0
+		 * \since v.5.5.4, v.5.6.0
 		 */
 		stats::auto_registered_source_holder_t< disp_data_source_t >
 				m_data_source;
@@ -418,8 +419,7 @@ class dispatcher_template_t final : public actual_dispatcher_iface_t
 		 * \brief Helper function for searching and erasing agent's
 		 * thread from map of active threads.
 		 *
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \note Does all actions on locked object.
 		 *

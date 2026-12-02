@@ -40,8 +40,7 @@ class dispatcher_handle_maker_t;
 //
 
 /*!
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  *
  * \brief A handle for %one_thread dispatcher.
  */
@@ -105,8 +104,7 @@ auto coop = env.make_coop(
 	one_thread_disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 SO_5_FUNC dispatcher_handle_t
 make_dispatcher(
@@ -132,8 +130,7 @@ auto coop = env.make_coop(
 	one_thread_disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(
@@ -159,8 +156,7 @@ auto coop = env.make_coop(
 	one_thread_disp.binder() );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher( environment_t & env )

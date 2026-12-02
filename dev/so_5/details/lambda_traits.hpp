@@ -4,8 +4,7 @@
 
 /*!
  * \file
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Lambda-related type traits.
  */
@@ -44,8 +43,7 @@ struct traits
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = L;
 	};
@@ -58,8 +56,7 @@ struct traits< R (L::*)(M) const >
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = R(L::*)(M) const;
 
@@ -83,8 +80,7 @@ struct traits< R (L::*)(M) >
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = R(L::*)(M);
 
@@ -108,8 +104,7 @@ struct traits< R (L::*)() const >
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = R(L::*)() const;
 
@@ -131,8 +126,7 @@ struct traits< R (L::*)() >
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = R(L::*)();
 		
@@ -154,8 +148,7 @@ struct traits< R(*)(M) >
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = R(*)(M);
 
@@ -179,8 +172,7 @@ struct traits< R(&)(M) >
 	{
 		//! Type to be used to pass lambda as argument to another function.
 		/*!
-		 * \since
-		 * v.5.5.22
+		 * \since v.5.5.22
 		 */
 		using pass_by_type = R(*)(M);
 
@@ -243,8 +235,7 @@ using argument_type_if_lambda = impl::argument_if_lambda<
 /*!
  * \brief A detector that type is a lambda or functional object.
  *
- * \since
- * v.5.5.20
+ * \since v.5.5.20
  */
 template<typename L>
 struct is_lambda

@@ -454,8 +454,7 @@ protected :
 /*!
  * \brief Part of implementation of work thread with activity tracking.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 class activity_tracking_impl_t
 	: protected common_data_t< demand_queue_with_activity_tracking_t >
@@ -576,8 +575,7 @@ private :
 /*!
  * \brief Implementation of work thread in form of template.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 template< typename Impl >
 class work_thread_template_t final : public Impl
@@ -669,8 +667,7 @@ public :
 	 * \note This method returns correct value only after start
 	 * of the thread.
 	 *
-	 * \since
-	 * v.5.5.18
+	 * \since v.5.5.18
 	 */
 	so_5::current_thread_id_t
 	thread_id() const
@@ -726,8 +723,7 @@ using work_thread_no_activity_tracking_t =
 
 //! Working thread with activity tracking.
 /*!
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 using work_thread_with_activity_tracking_t =
 	details::work_thread_template_t<

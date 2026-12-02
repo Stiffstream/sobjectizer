@@ -6,8 +6,7 @@
  * \file
  * \brief An iterface of stop_guard.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 
 #if !defined( SO_5_STOP_GUARD_HPP )
@@ -28,8 +27,7 @@ namespace so_5 {
  *
  * All implementations of stop_guards must implement this interface.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 class SO_5_FUNC stop_guard_t
 	{
@@ -82,8 +80,7 @@ class SO_5_FUNC stop_guard_t
 /*!
  * \brief An alias of shared_ptr for stop_guard.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 using stop_guard_shptr_t = std::shared_ptr< stop_guard_t >;
 

@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \file
  * \brief Standard data sources prefixes and suffixes used by SObjectizer.

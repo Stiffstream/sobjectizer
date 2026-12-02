@@ -16,6 +16,7 @@ if(NOT SOBJECTIZER_INSTALL)
 	set(SOBJECTIZER_INSTALL ${SOBJECTIZER_MASTER_PROJECT})
 endif()
 
+include(GNUInstallDirs)
 include(cmake/target.cmake)
 
 project(sobjectizer VERSION ${SO_5_VERSION} LANGUAGES CXX)
@@ -70,6 +71,9 @@ set(SO_5_SRC exception.cpp
 	impl/mt_env_infrastructure.cpp
 	impl/simple_mtsafe_st_env_infrastructure.cpp
 	impl/simple_not_mtsafe_st_env_infrastructure.cpp
+
+	impl/cpp_coro_case_special_queue.cpp
+	impl/this_agent_scheduler.cpp
 	
 	stats/repository.cpp
 	stats/std_names.cpp
@@ -93,18 +97,21 @@ set(SO_5_SRC exception.cpp
 	disp/prio_one_thread/quoted_round_robin/pub.cpp
 	disp/prio_dedicated_threads/one_per_prio/pub.cpp
 
+	cpp_coro/scheduler.cpp
+	cpp_coro/this_thread_scheduler.cpp
+
 	experimental/testing/v1/all.cpp
 )
 
 function(setup_target_cxx_std TARGET_NAME)
 	if(${CMAKE_VERSION} VERSION_LESS "3.8.0")
 		set_target_properties(${TARGET_NAME} PROPERTIES
-			CXX_STANDARD 17
+			CXX_STANDARD 20
 			CXX_STANDARD_REQUIRED YES
 			CXX_EXTENSIONS NO
 		)
 	else()
-		target_compile_features(${TARGET_NAME} PUBLIC cxx_std_17)
+		target_compile_features(${TARGET_NAME} PUBLIC cxx_std_20)
 	endif()
 endfunction()
 
@@ -168,14 +175,14 @@ if(SOBJECTIZER_BUILD_STATIC)
 endif()
 
 if(SOBJECTIZER_INSTALL)
-	set(SO_5_CMAKE_FILES_DEST "lib/cmake/sobjectizer")
+	set(SO_5_CMAKE_FILES_DEST "${CMAKE_INSTALL_LIBDIR}/cmake/sobjectizer")
 
 	install(
 		TARGETS ${SO_5_TARGETS_TO_INSTALL}
 		EXPORT SO_5_ALL_TARGETS
-		LIBRARY DESTINATION lib
-		ARCHIVE DESTINATION lib
-		RUNTIME DESTINATION bin
+		LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+		ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+		RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 	)
 	install(
 		EXPORT SO_5_ALL_TARGETS
@@ -186,7 +193,9 @@ if(SOBJECTIZER_INSTALL)
 
 	if(SOBJECTIZER_BUILD_SHARED)
 		foreach(__extLibrary ${SO_5_EXT_LIBS})
-			install(FILES ${__extLibrary} DESTINATION lib)
+		  install(
+            FILES ${__extLibrary}
+            DESTINATION ${CMAKE_INSTALL_LIBDIR})
 		endforeach()
 	endif()
 
@@ -196,7 +205,7 @@ if(SOBJECTIZER_INSTALL)
 		# Since v.5.7.2.3 install even files from impl subfolders
 		# because it could be necessary for projects like so5extra.
 		get_filename_component( DIR ${HEADER_FILE} PATH )
-		install( FILES ${HEADER_FILE} DESTINATION include/so_5/${DIR} )
+		install( FILES ${HEADER_FILE} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/so_5/${DIR}" )
 	endforeach()
 
 	set(SO_5_CONFIG_VERSION_FILE "${CMAKE_CURRENT_BINARY_DIR}/sobjectizer-config-version.cmake")

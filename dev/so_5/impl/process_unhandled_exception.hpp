@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \file
  * \brief Helpers for handling unhandled exceptions from agent's event handlers.
@@ -20,8 +19,7 @@ namespace so_5 {
 namespace impl {
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief Processor of unhandled exception from agent's event handler.
  *
@@ -41,8 +39,7 @@ process_unhandled_exception(
 	agent_t & a_exception_producer ) noexcept;
 
 /*!
- * \since
- * v.5.5.24.3
+ * \since v.5.5.24.3
  *
  * \brief Processor of unhandled exception of unknown type from agent's event
  * handler.

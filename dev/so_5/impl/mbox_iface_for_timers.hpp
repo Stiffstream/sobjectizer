@@ -6,8 +6,7 @@
  * \file
  * \brief Definition of mbox_iface_for_timers.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 
 #if !defined( SO_5_IMPL_MBOX_IFACE_FOR_TIMERS_HPP )
@@ -23,8 +22,7 @@ namespace impl {
 // mbox_iface_for_timers_t
 //
 /*!
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  *
  * \brief Helper class for accessing protected members from mbox interface.
  */

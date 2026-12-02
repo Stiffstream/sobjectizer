@@ -35,8 +35,7 @@ namespace active_group
 /*!
  * \brief Alias for namespace with traits of event queue.
  *
- * \since
- * v.5.5.10
+ * \since v.5.5.10
  */
 namespace queue_traits = so_5::disp::mpsc_queue_traits;
 
@@ -46,8 +45,7 @@ namespace queue_traits = so_5::disp::mpsc_queue_traits;
 /*!
  * \brief Parameters for active group dispatcher.
  *
- * \since
- * v.5.5.10
+ * \since v.5.5.10
  */
 class disp_params_t
 	:	public so_5::disp::reuse::work_thread_activity_tracking_flag_mixin_t< disp_params_t >
@@ -130,8 +128,7 @@ class actual_dispatcher_iface_t;
  * This class contains a minimum that is necessary for implementation
  * of dispatcher_handle class.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class basic_dispatcher_iface_t
 	:	public std::enable_shared_from_this<actual_dispatcher_iface_t>
@@ -156,8 +153,7 @@ class dispatcher_handle_maker_t;
 //
 
 /*!
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  *
  * \brief A handle for %active_group dispatcher.
  */
@@ -225,8 +221,7 @@ auto coop = env.make_coop(
 	disp.binder( "request_handler" ) );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 SO_5_FUNC dispatcher_handle_t
 make_dispatcher(
@@ -253,8 +248,7 @@ auto coop = env.make_coop(
 	disp.binder( "passive_objects" ) );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(
@@ -280,8 +274,7 @@ auto coop = env.make_coop(
 	disp.binder( "passive_objects" ) );
 \endcode
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 inline dispatcher_handle_t
 make_dispatcher(

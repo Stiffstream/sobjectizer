@@ -6,8 +6,7 @@
  * \file
  * \brief A helper function for the creation of a new mchain.
  *
- * \since
- * v.5.7.0
+ * \since v.5.7.0
  */
 
 #if !defined( SO_5_IMPL_MAKE_MCHAIN_HPP )

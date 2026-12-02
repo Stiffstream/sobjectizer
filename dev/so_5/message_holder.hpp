@@ -6,8 +6,7 @@
 	\file
 	\brief Definition of the template class message_holder.
 
-	\since
-	v.5.6.0
+	\since v.5.6.0
 */
 
 #if !defined( SO_5_MESSAGE_HOLDER_HPP )
@@ -28,8 +27,7 @@ namespace so_5
  * This type is intended to be used as parameter for message_holder_t
  * template.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 enum class message_ownership_t
 	{
@@ -75,8 +73,7 @@ get_ptr( const intrusive_ptr_t< user_type_message_t<M> > & msg ) noexcept
  *
  * Contains method which should be present in all implementations.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Payload, typename Envelope >
 class basic_message_holder_impl_t
@@ -142,8 +139,7 @@ class basic_message_holder_impl_t
  * This implementation provides const make_reference() method that
  * returns a copy of underlying smart pointer.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Payload, typename Envelope >
 class shared_message_holder_impl_t
@@ -176,8 +172,7 @@ class shared_message_holder_impl_t
  * This implementation provides non-const make_reference() method that
  * extracts underlying smart pointer and leaves message_holder empty.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Payload, typename Envelope >
 class unique_message_holder_impl_t
@@ -225,8 +220,7 @@ class unique_message_holder_impl_t
  * will be selected as the base class. For mutable messages
  * unique_message_holder_impl_t will be used.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Msg,
@@ -256,8 +250,7 @@ struct impl_selector
 /*!
  * \brief Just a shortcut for impl_selector meta-function.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Msg,
@@ -270,8 +263,7 @@ using impl_selector_t = typename impl_selector<Msg, Ownership>::type;
  * It is assumed that shared_message_holder_impl_t or
  * unique_message_holder_impl_t will be used as Base template parameter.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Base, typename Return_Type >
 class msg_accessors_t : public Base
@@ -313,8 +305,7 @@ class msg_accessors_t : public Base
 /*!
  * \brief A meta-function for selection of type of accessors mixin.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	message_mutability_t Mutability,
@@ -330,8 +321,7 @@ struct accessor_selector
 /*!
  * \brief Just a shortcut for accessor_selector meta-function.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	message_mutability_t Mutability,
@@ -591,8 +581,7 @@ using accessor_selector_t =
  * so_5::message_holder_t<some_message> msg{make_message()};
  * \endcode 
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Msg,

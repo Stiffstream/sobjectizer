@@ -6,8 +6,7 @@
  * \file
  * \brief Basic part of coop_repository functionality.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 
 #if !defined( SO_5_IMPL_COOP_REPOSITORY_BASIS_HPP )
@@ -48,8 +47,7 @@ namespace impl
 /*!
  * \brief A basic part for various implementations of coop_repository.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 class SO_5_TYPE coop_repository_basis_t
 {
@@ -65,8 +63,7 @@ public:
 
 	//! Create an instance of a new coop.
 	/*!
-	 * \since
-	 * v.5.6.0
+	 * \since v.5.6.0
 	 */
 	[[nodiscard]]
 	coop_unique_holder_t
@@ -92,8 +89,7 @@ public:
 	 * - the second value equals to true if total deregistration is in
 	 *   progress and there is no more live coops;
 	 *
-	 * \since
-	 * v.5.5.19
+	 * \since v.5.5.19
 	 */
 	struct [[nodiscard]] final_deregistration_result_t
 		{
@@ -131,8 +127,7 @@ public:
 	deregister_all_coop() noexcept;
 
 	/*!
-	 * \since
-	 * v.5.5.0
+	 * \since v.5.5.0
 	 *
 	 * \brief Access to SObjectizer Environment.
 	 *
@@ -144,8 +139,7 @@ public:
 	environment();
 
 	/*!
-	 * \since
-	 * v.5.5.4
+	 * \since v.5.5.4
 	 *
 	 * \brief Get the current statistic for run-time monitoring.
 	 */

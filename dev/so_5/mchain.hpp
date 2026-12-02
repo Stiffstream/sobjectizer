@@ -46,8 +46,9 @@ namespace details {
  *
  * \since v.5.5.13
  */
-inline duration_t
-no_wait_special_timevalue() { return duration_t::zero(); }
+[[nodiscard]] inline constexpr
+duration_t
+no_wait_special_timevalue() noexcept { return duration_t::zero(); }
 
 //
 // infinite_wait_special_timevalue
@@ -57,7 +58,8 @@ no_wait_special_timevalue() { return duration_t::zero(); }
  *
  * \since v.5.5.13
  */
-inline duration_t
+[[nodiscard]] inline constexpr
+duration_t
 infinite_wait_special_timevalue() { return duration_t::max(); }
 
 //
@@ -461,6 +463,8 @@ class SO_5_TYPE abstract_message_chain_t : protected so_5::abstract_message_box_
 	{
 		friend class intrusive_ptr_t< abstract_message_chain_t >;
 		friend class mchain_props::select_case_t;
+
+		friend class mchain_as_direct_mbox::impl::redirecting_wrapper_t;
 
 		abstract_message_chain_t( const abstract_message_chain_t & ) = delete;
 		abstract_message_chain_t &
@@ -1639,11 +1643,13 @@ class receive_actions_performer_t
 
 				if( extraction_status_t::msg_extracted == m_status )
 					{
+						using enum so_5::details::find_then_call_result_t;
+
 						++m_extracted_messages;
-						const bool handled = m_bunch.handle(
+						const auto handled = m_bunch.handle(
 								extracted_demand.m_msg_type,
 								extracted_demand.m_message_ref );
-						if( handled )
+						if( found_and_called == handled )
 							++m_handled_messages;
 					}
 				// Since v.5.5.17 we must check presence of chain-closed handler.

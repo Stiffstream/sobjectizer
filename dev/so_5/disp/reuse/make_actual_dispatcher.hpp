@@ -6,8 +6,7 @@
  * \file
  * \brief A set of helpers for making actual dispatcher instances.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 
 #if !defined( SO_5_DISP_REUSE_MAKE_ACTUAL_DISPATCHER_HPP )
@@ -35,8 +34,7 @@ namespace reuse {
  * \tparam Disp_Params_Type type of struct/class with dispatcher-related
  * parameters. This type should have queue_params() method.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Disp_Params_Type >
 void
@@ -85,8 +83,7 @@ modify_disp_params(
  *
  * \tparam Args types of additional arguments for dispatcher's constructor.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template<
 	typename Disp_Iface_Type,

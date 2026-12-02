@@ -5,8 +5,8 @@
 /*!
  * \file
  * \brief Public interface of advanced thread pool dispatcher.
- * \since
- * v.5.4.0
+ *
+ * \since v.5.4.0
  */
 
 #include <so_5/disp/adv_thread_pool/pub.hpp>
@@ -78,8 +78,7 @@ using actual_dispatcher_iface_shptr_t =
 /*!
  * \brief Actual implementation of binder for %adv_thread_pool dispatcher.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 class actual_binder_t final : public disp_binder_t
 	{
@@ -124,6 +123,12 @@ class actual_binder_t final : public disp_binder_t
 			{
 				m_disp->unbind_agent( agent );
 			}
+
+		bool
+		does_support_cpp_coro_suspension() const noexcept override
+			{
+				return true;
+			}
 	};
 
 //
@@ -132,8 +137,7 @@ class actual_binder_t final : public disp_binder_t
 /*!
  * \brief Actual implementation of %adv_thread_pool dispatcher.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 template< typename Work_Thread >
 class actual_dispatcher_implementation_t final
@@ -224,8 +228,7 @@ namespace
  * \brief Sets the thread count to default value if used do not
  * specify actual thread count.
  *
- * \since
- * v.5.5.11
+ * \since v.5.5.11
  */
 inline void
 adjust_thread_count( disp_params_t & params )

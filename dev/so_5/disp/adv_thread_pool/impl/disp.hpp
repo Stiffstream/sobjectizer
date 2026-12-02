@@ -6,8 +6,7 @@
  * \file
  * \brief An implementation of advanced thread pool dispatcher.
  *
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 
 #if !defined( SO_5_DISP_ADV_THREAD_POOL_IMPL_DISP_HPP )
@@ -70,8 +69,7 @@ using dispatcher_queue_t = so_5::disp::reuse::queue_of_queues_t< agent_queue_t >
 /*!
  * \brief Event queue for the agent (or cooperation).
  *
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 class agent_queue_t final
 	:	public event_queue_t
@@ -289,8 +287,7 @@ class agent_queue_t final
 		/*!
 		 * \brief Get the current size of the queue.
 		 *
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 */
 		[[nodiscard]]
 		std::size_t
@@ -364,8 +361,7 @@ class agent_queue_t final
 		/*!
 		 * \brief Current size of the queue.
 		 *
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 */
 		std::atomic< std::size_t > m_size = { 0 };
 
@@ -398,8 +394,7 @@ class agent_queue_t final
 /*!
  * \brief A typedef of smart pointer for agent_queue.
  *
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  */
 using agent_queue_ref_t = so_5::intrusive_ptr_t< agent_queue_t >;
 
@@ -408,8 +403,7 @@ namespace work_thread_details {
 /*!
  * \brief Main data for work_thread.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 struct common_data_t
 	{
@@ -440,8 +434,7 @@ struct common_data_t
 /*!
  * \brief Part of implementation of work thread without activity tracing.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 class no_activity_tracking_impl_t : protected common_data_t
 	{
@@ -474,8 +467,7 @@ class no_activity_tracking_impl_t : protected common_data_t
 /*!
  * \brief Part of implementation of work thread with activity tracing.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 class with_activity_tracking_impl_t : protected common_data_t
 	{
@@ -548,8 +540,7 @@ class with_activity_tracking_impl_t : protected common_data_t
  *
  * \tparam Impl no_activity_tracking_impl_t or with_activity_tracking_impl_t.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 template< typename Impl >
 class work_thread_template_t final : public Impl
@@ -582,8 +573,7 @@ class work_thread_template_t final : public Impl
 		 * \note This method returns correct value only after start
 		 * of the thread.
 		 *
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 */
 		so_5::current_thread_id_t
 		thread_id() const
@@ -610,8 +600,7 @@ class work_thread_template_t final : public Impl
 			}
 
 		/*!
-		 * \since
-		 * v.5.5.18
+		 * \since v.5.5.18
 		 *
 		 * \brief An attempt of extraction of non-empty agent queue.
 		 *
@@ -707,8 +696,7 @@ class work_thread_template_t final : public Impl
 /*!
  * \brief Type of work thread without activity tracking.
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 using work_thread_no_activity_tracking_t =
 		work_thread_details::work_thread_template_t<
@@ -720,8 +708,7 @@ using work_thread_no_activity_tracking_t =
 /*!
  * \brief Type of work thread without activity tracking.
  *
- * \since
- * v.5.5.18
+ * since v.5.5.18
  */
 using work_thread_with_activity_tracking_t =
 		work_thread_details::work_thread_template_t<
@@ -734,8 +721,7 @@ using work_thread_with_activity_tracking_t =
  * \brief Adaptation of common implementation of thread-pool-like dispatcher
  * to the specific of this thread-pool dispatcher.
  *
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  */
 struct adaptation_t
 	{
@@ -769,8 +755,7 @@ struct adaptation_t
  * This template depends on work_thread type (with or without activity
  * tracking).
  *
- * \since
- * v.5.5.18
+ * \since v.5.5.18
  */
 template< typename Work_Thread >
 using dispatcher_template_t =

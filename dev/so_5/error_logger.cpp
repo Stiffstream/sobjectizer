@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \file
  * \brief Tools for logging error messages inside SObjectizer core.
@@ -39,8 +38,7 @@ namespace so_5
 // stderr_logger_t
 //
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief A standard implementation of error_logger interface.
  */

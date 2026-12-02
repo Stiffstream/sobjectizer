@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \file
  * \brief Definition of various types of waiting indicators.
@@ -16,8 +15,7 @@
 namespace so_5 {
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \brief A type for special marker for infitite waiting on service request
  * or on receive from %mchain.
@@ -25,8 +23,7 @@ namespace so_5 {
 enum class infinite_wait_indication { infinite_wait };
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \brief A special indicator for infinite waiting on service request or
  * on receive from %mchain.
@@ -35,8 +32,7 @@ const infinite_wait_indication infinite_wait =
 		infinite_wait_indication::infinite_wait;
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \brief A type for special marker for no waiting on service request
  * or on receive from %mchain.
@@ -44,8 +40,7 @@ const infinite_wait_indication infinite_wait =
 enum class no_wait_indication { no_wait };
 
 /*!
- * \since
- * v.5.5.13
+ * \since v.5.5.13
  *
  * \brief A special indicator for no waiting on service request or
  * on receive from %mchain.

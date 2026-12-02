@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \file
  * \brief A workaround for very slow implementation of
@@ -43,8 +42,7 @@ namespace so_5
 	/*!
 	 * \brief Get the raw thread id from current_thread_id.
 	 *
-	 * \since
-	 * v.5.5.18
+	 * \since v.5.5.18
 	 */
 	inline std::thread::id
 	raw_id_from_current_thread_id( const current_thread_id_t & w )

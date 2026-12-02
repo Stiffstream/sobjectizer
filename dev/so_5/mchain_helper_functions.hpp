@@ -5,8 +5,7 @@
 /*!
  * \file
  * \brief Helper functions for mchains.
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 
 #if !defined( SO_5_MCHAIN_HELPER_FUNCTIONS_HPP )
@@ -35,9 +34,8 @@ namespace so_5 {
 	// Or as more verbose alternative:
 	auto ch = env.create_mchain( so_5::make_unlimited_mchain_params() );
  * \endcode
- * 
- * \since
- * v.5.5.16
+ *
+ * \since v.5.5.16
  */
 inline mchain_t
 create_mchain( environment_t & env )
@@ -55,9 +53,8 @@ create_mchain( environment_t & env )
 	// Or as more verbose alternative:
 	auto ch = sobj.environment().create_mchain( make_unlimited_mchain_params() );
  * \endcode
- * 
- * \since
- * v.5.5.16
+ *
+ * \since v.5.5.16
  */
 inline mchain_t
 create_mchain( wrapped_env_t & sobj )
@@ -88,8 +85,7 @@ create_mchain( wrapped_env_t & sobj )
 			so_5::mchain_props::overflow_reaction_t::drop_newest ) );
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 inline mchain_t
 create_mchain(
@@ -131,8 +127,7 @@ create_mchain(
 				so_5::mchain_props::overflow_reaction_t::drop_newest ) );
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 inline mchain_t
 create_mchain(
@@ -180,8 +175,7 @@ create_mchain(
 			std::chrono::milliseconds{150} ) );
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 inline mchain_t
 create_mchain(
@@ -229,8 +223,7 @@ create_mchain(
 				std::chrono::milliseconds{150} ) );
  * \endcode
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 inline mchain_t
 create_mchain(
@@ -265,8 +258,7 @@ namespace mchain_auto_close_details {
  * \attention
  * This is Moveable class, not Copyable.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< std::size_t N >
 class auto_closer_t
@@ -324,8 +316,7 @@ class auto_closer_t
 /*!
  * \brief Helper for filling auto_closer object.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename Closer >
 void
@@ -337,8 +328,7 @@ add_to_closer( Closer & to, std::size_t index, mchain_t ch )
 /*!
  * \brief Helper for filling auto_closer object.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename Closer, typename... Tail >
 void
@@ -383,8 +373,7 @@ add_to_closer(
  * \attention
  * Since v.5.7.3 it uses so_5::terminate_if_throws calling 'close' for mchains.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename... Tail >
 mchain_auto_close_details::auto_closer_t< sizeof...(Tail) >
@@ -427,8 +416,7 @@ auto_close_mchains(
  *
  * \tparam Tail List of mchains.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename... Tail >
 mchain_auto_close_details::auto_closer_t< sizeof...(Tail) >
@@ -463,8 +451,7 @@ auto_close_retain_content( Tail &&... tail )
  *
  * \tparam Tail List of mchains.
  *
- * \since
- * v.5.5.16
+ * \since v.5.5.16
  */
 template< typename... Tail >
 mchain_auto_close_details::auto_closer_t< sizeof...(Tail) >
@@ -509,8 +496,7 @@ auto_close_drop_content( Tail &&... tail )
  *
  * \note This class is moveable but not copyable.
  *
- * \since
- * v.5.5.17
+ * \since v.5.5.17
  */
 class mchain_master_handle_t
 	{

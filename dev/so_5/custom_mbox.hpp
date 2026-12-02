@@ -6,8 +6,7 @@
  * \file
  * \brief Various stuff required for custom mboxes.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 
 #if !defined( SO_5_CUSTOM_MBOX_HPP )
@@ -26,8 +25,7 @@ namespace so_5 {
 /*!
  * \brief An information which is necessary for creation of a new mbox.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 struct mbox_creation_data_t
 	{
@@ -64,8 +62,7 @@ namespace custom_mbox_details {
  *
  * This interface is necessary to hide details of creation of custom mbox.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 class creator_iface_t
 	{
@@ -90,8 +87,7 @@ class creator_iface_t
  *
  * \tparam Lambda type of actual lambda with all creation actions.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 template< typename Lambda >
 class creator_template_t : public creator_iface_t 

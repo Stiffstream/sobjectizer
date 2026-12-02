@@ -82,8 +82,7 @@ class nonempty_name_t
 		 * \attention
 		 * After calling that method m_nonempty_name will become empty!
 		 *
-		 * \since
-		 * v.5.5.19
+		 * \since v.5.5.19
 		 */
 		[[nodiscard]]
 		std::string

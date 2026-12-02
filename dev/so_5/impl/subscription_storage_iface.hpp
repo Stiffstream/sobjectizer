@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \file
  * \brief An interface of subscription storage.
@@ -35,26 +34,24 @@ namespace impl
 // event_handler_data_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief Information about event_handler and its properties.
  */
 struct event_handler_data_t
 	{
 		//! Method for handling event.
-		event_handler_method_t m_method;
+		sync_event_handler_method_t m_method;
 		//! Is event handler thread safe or not.
 		thread_safety_t m_thread_safety;
 		//! Kind of this event handler.
 		/*!
-		 * \since
-		 * v.5.7.0
+		 * \since v.5.7.0
 		 */
 		event_handler_kind_t m_kind;
 
 		event_handler_data_t(
-			event_handler_method_t method,
+			sync_event_handler_method_t method,
 			thread_safety_t thread_safety,
 			event_handler_kind_t kind )
 			:	m_method( std::move( method ) )
@@ -64,8 +61,7 @@ struct event_handler_data_t
 	};
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Common stuff for various subscription storage implementations.
  */
@@ -73,8 +69,7 @@ namespace subscription_storage_common
 {
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief An information about one subscription.
  */
@@ -98,7 +93,7 @@ struct subscr_info_t
 			std::type_index msg_type,
 			abstract_message_sink_t & message_sink,
 			const state_t & state,
-			const event_handler_method_t & method,
+			const sync_event_handler_method_t & method,
 			thread_safety_t thread_safety,
 			event_handler_kind_t handler_kind )
 			:	m_mbox( std::move( mbox ) )
@@ -110,16 +105,14 @@ struct subscr_info_t
 	};
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief Type of vector with subscription information.
  */
 using subscr_info_vector_t = std::vector< subscr_info_t >;
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief A helper function for creating subscription description.
  */
@@ -140,8 +133,7 @@ make_subscription_description(
 } /* namespace subscription_storage_common */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \brief An interface of subscription storage
  *
@@ -168,7 +160,7 @@ class subscription_storage_t
 			const std::type_index & msg_type,
 			abstract_message_sink_t & message_sink,
 			const state_t & target_state,
-			const event_handler_method_t & method,
+			const sync_event_handler_method_t & method,
 			thread_safety_t thread_safety,
 			event_handler_kind_t handler_kind ) = 0;
 

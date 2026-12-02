@@ -6,8 +6,7 @@
  * \file
  * \brief Repository of stop_guards.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 
 #if !defined( SO_5_IMPL_STOP_GUARD_REPO_HPP )
@@ -35,8 +34,7 @@ namespace impl {
  * \note
  * Performs multitheading defense by very simple way: via std::mutex object.
  *
- * \since
- * v.5.5.19.2
+ * \since v.5.5.19.2
  */
 class stop_guard_repository_t
 	: public ::so_5::details::lock_holder_detector< std::mutex >::type

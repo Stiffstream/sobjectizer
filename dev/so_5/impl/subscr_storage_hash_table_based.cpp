@@ -3,8 +3,7 @@
  */
 
 /*!
- * \since
- * v.5.5.3
+ * \since v.5.5.3
  *
  * \file
  * \brief A hash_table-based storage for agent's subscriptions information.
@@ -26,8 +25,7 @@ namespace impl
 {
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A hash_table-based storage for agent's subscriptions information.
  */
@@ -107,8 +105,7 @@ struct key_t
 // hash_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A special class for calculating hash value via pointer to key.
  */
@@ -138,8 +135,7 @@ struct hash_t
 // equal_to_t
 //
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A special class for checking equality via pointer to key.
  */
@@ -181,8 +177,7 @@ namespace
 } /* namespace anonymous */
 
 /*!
- * \since
- * v.5.4.0
+ * \since v.5.4.0
  *
  * \brief A storage for agent's subscriptions information.
  *
@@ -216,7 +211,7 @@ class storage_t : public subscription_storage_t
 			const std::type_index & type_index,
 			abstract_message_sink_t & message_sink,
 			const state_t & target_state,
-			const event_handler_method_t & method,
+			const sync_event_handler_method_t & method,
 			thread_safety_t thread_safety,
 			event_handler_kind_t handler_kind ) override;
 
@@ -304,7 +299,7 @@ storage_t::create_event_subscription(
 	const std::type_index & type_index,
 	abstract_message_sink_t & message_sink,
 	const state_t & target_state,
-	const event_handler_method_t & method,
+	const sync_event_handler_method_t & method,
 	thread_safety_t thread_safety,
 	event_handler_kind_t handler_kind )
 	{

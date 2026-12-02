@@ -6,8 +6,7 @@
  * \file
  * \brief Implementation details of event_queue_hook.
  *
- * \since
- * v.5.5.24
+ * \since v.5.5.24
  */
 
 #include <so_5/event_queue_hook.hpp>

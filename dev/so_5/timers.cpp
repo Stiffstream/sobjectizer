@@ -4,8 +4,7 @@
 
 /*!
 	\file
-	\since
-	v.5.5.0
+	\since v.5.5.0
 
 	\brief Timers and tools for working with timers.
 */
@@ -98,8 +97,7 @@ class actual_timer_t : public timer_t
  * \brief A functor to be used as timer action in implementation
  * of timer thread.
  *
- * \since
- * v.5.5.20
+ * \since v.5.5.20
  */
 class timer_action_for_timer_thread_t
 	{
@@ -129,8 +127,7 @@ class timer_action_for_timer_thread_t
 // actual_thread_t
 //
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief An actual implementation of timer thread.
  * 
@@ -215,8 +212,7 @@ class actual_thread_t : public timer_thread_t
  * \brief A functor to be used as timer action in implementation
  * of timer thread.
  *
- * \since
- * v.5.5.20
+ * \since v.5.5.20
  */
 class timer_action_for_timer_manager_t
 	{
@@ -254,8 +250,7 @@ class timer_action_for_timer_manager_t
  * 
  * \tparam Timer_Manager A type of timertt-based manager which implements timers.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< class Timer_Manager >
 class actual_manager_t : public timer_manager_t
@@ -348,8 +343,7 @@ class actual_manager_t : public timer_manager_t
 // error_logger_for_timertt_t
 //
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Type of error_logger for timertt stuff.
  */
@@ -387,8 +381,7 @@ create_error_logger_for_timertt( const error_logger_shptr_t & logger )
 // exception_handler_for_timertt_t
 //
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Type of actor_exception_handler for timertt stuff.
  */

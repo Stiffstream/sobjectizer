@@ -4,8 +4,7 @@
 
 /*!
 	\file
-	\since
-	v.5.5.0
+	\since v.5.5.0
 
 	\brief Timers and tools for working with timers.
 */
@@ -128,8 +127,7 @@ class SO_5_TYPE timer_id_t
 // timer_thread_stats_t
 //
 /*!
- * \since
- * v.5.5.4
+ * \since v.5.5.4
  *
  * \brief Statistics for run-time monitoring.
  */
@@ -214,8 +212,7 @@ class SO_5_TYPE timer_thread_t
 			std::chrono::steady_clock::duration period ) = 0;
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Get statistics for run-time monitoring.
 		 */
@@ -230,8 +227,7 @@ using timer_thread_unique_ptr_t = std::unique_ptr< timer_thread_t >;
 // timer_thread_factory_t
 //
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Type of factory for creating timer_thread objects.
  */
@@ -243,8 +239,7 @@ using timer_thread_factory_t = std::function<
  * \{
  */
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer thread based on timer_wheel mechanism.
  * \note Default parameters will be used for timer thread.
@@ -255,8 +250,7 @@ create_timer_wheel_thread(
 	error_logger_shptr_t logger );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer thread based on timer_wheel mechanism.
  * \note Parameters must be specified explicitely.
@@ -271,8 +265,7 @@ create_timer_wheel_thread(
 	std::chrono::steady_clock::duration granuality );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer thread based on timer_heap mechanism.
  * \note Default parameters will be used for timer thread.
@@ -283,8 +276,7 @@ create_timer_heap_thread(
 	error_logger_shptr_t logger );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer thread based on timer_heap mechanism.
  * \note Parameters must be specified explicitely.
@@ -297,8 +289,7 @@ create_timer_heap_thread(
 	std::size_t initial_heap_capacity );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer thread based on timer_list mechanism.
  */
@@ -315,8 +306,7 @@ create_timer_list_thread(
  * \{
  */
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_wheel thread with default parameters.
  */
@@ -330,8 +320,7 @@ timer_wheel_factory()
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_wheel thread with explicitely specified parameters.
  */
@@ -357,8 +346,7 @@ timer_wheel_factory(
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_heap thread with default parameters.
  */
@@ -372,8 +360,7 @@ timer_heap_factory()
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_heap thread with explicitely specified parameters.
  */
@@ -393,8 +380,7 @@ timer_heap_factory(
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_list thread with default parameters.
  */
@@ -419,8 +405,7 @@ timer_list_factory()
  * any mutexs/spinlocks inside. All work must be done only on the context
  * of the caller thread.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 class SO_5_TYPE timer_manager_t
 	{
@@ -530,8 +515,7 @@ class SO_5_TYPE timer_manager_t
 		empty() = 0;
 
 		/*!
-		 * \since
-		 * v.5.5.4
+		 * \since v.5.5.4
 		 *
 		 * \brief Get statistics for run-time monitoring.
 		 */
@@ -541,8 +525,7 @@ class SO_5_TYPE timer_manager_t
 
 //! Auxiliary typedef for timer_manager autopointer.
 /*!
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 using timer_manager_unique_ptr_t = std::unique_ptr< timer_manager_t >;
 
@@ -552,8 +535,7 @@ using timer_manager_unique_ptr_t = std::unique_ptr< timer_manager_t >;
 /*!
  * \brief Type of factory for creating timer_manager objects.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 using timer_manager_factory_t = std::function<
 		timer_manager_unique_ptr_t(
@@ -568,8 +550,7 @@ using timer_manager_factory_t = std::function<
  * \brief Create timer manager based on timer_wheel mechanism.
  * \note Default parameters will be used for timer manager.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 SO_5_FUNC timer_manager_unique_ptr_t
 create_timer_wheel_manager(
@@ -580,8 +561,7 @@ create_timer_wheel_manager(
 		collector );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer manager based on timer_wheel mechanism.
  * \note Parameters must be specified explicitely.
@@ -599,8 +579,7 @@ create_timer_wheel_manager(
 	std::chrono::steady_clock::duration granuality );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer manager based on timer_heap mechanism.
  * \note Default parameters will be used for timer manager.
@@ -614,8 +593,7 @@ create_timer_heap_manager(
 		collector );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer manager based on timer_heap mechanism.
  * \note Parameters must be specified explicitely.
@@ -631,8 +609,7 @@ create_timer_heap_manager(
 	std::size_t initial_heap_capacity );
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Create timer thread based on timer_list mechanism.
  */
@@ -652,8 +629,7 @@ create_timer_list_manager(
  * \{
  */
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_wheel manager with default parameters.
  */
@@ -671,8 +647,7 @@ timer_wheel_manager_factory()
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_wheel manager with explicitely specified parameters.
  */
@@ -701,8 +676,7 @@ timer_wheel_manager_factory(
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_heap manager with default parameters.
  */
@@ -719,8 +693,7 @@ timer_heap_manager_factory()
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_heap manager with explicitely specified parameters.
  */
@@ -745,8 +718,7 @@ timer_heap_manager_factory(
 	}
 
 /*!
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  *
  * \brief Factory for timer_list manager with default parameters.
  */
@@ -764,8 +736,7 @@ namespace internal_timer_helpers {
 /*!
  * \brief Helper function for timer_thread creation.
  *
- * \since
- * v.5.5.0
+ * \since v.5.5.0
  */
 inline timer_thread_unique_ptr_t
 create_appropriate_timer_thread(

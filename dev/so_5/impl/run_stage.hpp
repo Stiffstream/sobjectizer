@@ -7,8 +7,7 @@
  * \brief Helper template function for doing initialization phase with
  * rollback on failure.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 
 #if !defined( SO_5_IMPL_RUN_STAGE_HPP )
@@ -24,8 +23,7 @@ namespace impl {
  * \brief Helper template function for doing initialization phase with
  * rollback on failure.
  *
- * \since
- * v.5.5.19
+ * \since v.5.5.19
  */
 template< typename Init_Fn, typename Deinit_Fn, typename Next_Stage >
 void

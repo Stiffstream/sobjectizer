@@ -6,8 +6,7 @@
  * \file
  * \brief Helpers for detection of message type by message handler format.
  *
- * \since
- * v.5.5.19.5
+ * \since v.5.5.19.5
  */
 
 #if !defined( SO_5_MESSAGE_HANDLER_FORMAT_DETECTOR_HPP )
@@ -37,8 +36,7 @@ namespace details {
  * }
  * \endcode
  *
- * \since
- * v.5.5.19.5
+ * \since v.5.5.19.5
  */
 template<typename MESSAGE>
 struct message_handler_format_detector
@@ -73,8 +71,7 @@ struct message_handler_format_detector<const MESSAGE &>
  * This enumeration is intended to be used in utility tools like
  * is_agent_method_pointer class.
  *
- * \since
- * v.5.6.0
+ * \since v.5.6.0
  */
 enum class method_arity
 	{
@@ -106,8 +103,7 @@ enum class method_arity
  * * there is a is_agent_method_pointer::result_type type name.
  * * there is a is_agent_method_pointer::argument_type type name.
  *
- * \since
- * v.5.5.20
+ * \since v.5.5.20
  */
 template<method_arity Arity, typename T>
 struct is_agent_method_pointer
