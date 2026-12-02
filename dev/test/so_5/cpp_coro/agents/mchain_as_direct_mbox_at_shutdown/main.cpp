@@ -52,7 +52,7 @@ public:
 					{
 						so_5::send< msg_ready >( m_parent );
 					},
-					[this]( so_5::mhood_t< msg_dummy > )
+					[]( so_5::mhood_t< msg_dummy > )
 					{
 						std::cout << "msg_dummy received" << std::endl;
 					} ) );

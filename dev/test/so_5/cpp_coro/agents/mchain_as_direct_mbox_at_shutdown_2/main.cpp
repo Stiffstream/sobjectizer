@@ -49,7 +49,7 @@ public:
 	}
 
 	void
-	so_evt_start()
+	so_evt_start() override
 	{
 		so_5::send< msg_start >( m_start_mbox );
 	}
@@ -63,7 +63,7 @@ public:
 				so_5::from_all().handle_all(),
 				so_5::receive_case(
 					so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() ),
-					[this]( so_5::mhood_t< msg_dummy > )
+					[]( so_5::mhood_t< msg_dummy > )
 					{
 						std::cout << "msg_dummy received" << std::endl;
 					} ) );

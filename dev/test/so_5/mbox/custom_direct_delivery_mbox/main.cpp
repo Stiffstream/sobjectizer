@@ -51,7 +51,7 @@ class a_test_t : public so_5::agent_t
 				void
 				unsubscribe_event_handler(
 					const std::type_index & /*type_index*/,
-					so_5::abstract_message_sink_t & /*subscriber*/ ) noexcept
+					so_5::abstract_message_sink_t & /*subscriber*/ ) noexcept override
 					{ /* Nothing to do */ }
 
 				std::string
