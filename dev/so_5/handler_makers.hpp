@@ -319,12 +319,8 @@ make_handler_with_arg_for_agent(
 						[]( Agent * agent, Method_Pointer pfn, message_ref_t msg )
 						-> top_level_task_t< void >
 					{
-						// Do not do simple call `co_await (agent->*pfn)(...)`
-						// because it leads to internal compiler error for
-						// GCC 15.2.0 from Ubuntu 26.04.
-						auto coro = (agent->*pfn)(
+						co_return co_await (agent->*pfn)(
 								arg_maker::make_arg( msg ) );
-						co_await coro;
 					};
 
 					agent->so_execute_top_level_task(

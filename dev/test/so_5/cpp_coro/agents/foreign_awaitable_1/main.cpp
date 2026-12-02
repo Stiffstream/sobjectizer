@@ -5,7 +5,7 @@
 #include <test/3rd_party/various_helpers/time_limited_execution.hpp>
 #include <test/3rd_party/various_helpers/ensure.hpp>
 
-#include <syncstream>
+//#include <syncstream>
 
 namespace test
 {
@@ -48,12 +48,13 @@ public:
 	so_evt_async_start() override
 	{
 		const auto own_thread_id = std::this_thread::get_id();
-		std::osyncstream(std::cout) << "tid:" << own_thread_id
-				<< " | start" << std::endl;
+//		std::osyncstream(std::cout) << "tid:" << own_thread_id
+//				<< " | start" << std::endl;
 
 		int x = co_await m_obtainer;
-		std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
-				<< " | x=" << x << ", this=" << this << std::endl;
+		(void)x;
+//		std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
+//				<< " | x=" << x << ", this=" << this << std::endl;
 
 		ensure_or_die( own_thread_id == std::this_thread::get_id(),
 				"wakeup on the different context" );

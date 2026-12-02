@@ -5,7 +5,7 @@
 #include <test/3rd_party/various_helpers/time_limited_execution.hpp>
 #include <test/3rd_party/various_helpers/ensure.hpp>
 
-#include <syncstream>
+//#include <syncstream>
 
 namespace test
 {
@@ -55,8 +55,8 @@ value_obtainer_t::value_obtainer_t( so_5::mbox_t service )
 void
 value_obtainer_t::set_value( int value )
 {
-	std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
-		<< " | set_value(" << value << ")" << std::endl;
+//	std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
+//		<< " | set_value(" << value << ")" << std::endl;
 	m_value = value;
 }
 
@@ -69,8 +69,8 @@ value_obtainer_t::await_ready() const noexcept
 void
 value_obtainer_t::await_suspend( std::coroutine_handle<> parent )
 {
-	std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
-		<< " | suspension of " << parent.address() << std::endl;
+//	std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
+//		<< " | suspension of " << parent.address() << std::endl;
 
 	so_5::send< so_5::mutable_msg<msg_obtain_value> >( m_service, *this, parent );
 }
@@ -78,8 +78,8 @@ value_obtainer_t::await_suspend( std::coroutine_handle<> parent )
 int
 value_obtainer_t::await_resume() const noexcept
 {
-	std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
-		<< " | resumption with value " << m_value << std::endl;
+//	std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
+//		<< " | resumption with value " << m_value << std::endl;
 
 	return m_value;
 }
@@ -122,19 +122,21 @@ public:
 	so_evt_async_start() override
 	{
 		const auto own_thread_id = std::this_thread::get_id();
-		std::osyncstream(std::cout) << "tid:" << own_thread_id
-				<< " | start" << std::endl;
+//		std::osyncstream(std::cout) << "tid:" << own_thread_id
+//				<< " | start" << std::endl;
 
 		int x = co_await m_obtainer;
-		std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
-				<< " | x=" << x << ", this=" << this << std::endl;
+		(void)x;
+//		std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
+//				<< " | x=" << x << ", this=" << this << std::endl;
 
 		ensure_or_die( own_thread_id == std::this_thread::get_id(),
 				"wakeup on the different context" );
 
 		int y = co_await m_obtainer;
-		std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
-				<< " | y=" << y << ", this=" << this << std::endl;
+		(void)y;
+//		std::osyncstream(std::cout) << "tid:" << std::this_thread::get_id()
+//				<< " | y=" << y << ", this=" << this << std::endl;
 
 		ensure_or_die( own_thread_id == std::this_thread::get_id(),
 				"wakeup on the different context" );
