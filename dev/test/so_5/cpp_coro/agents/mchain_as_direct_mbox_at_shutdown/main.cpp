@@ -44,8 +44,19 @@ public:
 	{
 		so_5::send< msg_start >( *this );
 
+		auto ch1 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
+		(void)ch1;
+		auto ch2 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
+		(void)ch2;
+		auto ch3 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
+		(void)ch3;
+		auto ch4 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
+		(void)ch4;
+		auto ch5 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
+		(void)ch5;
+
 		co_await so_5::cpp_coro::select(
-				so_5::from_all().handle_all().no_wait_on_empty(),
+				so_5::from_all().handle_all(),
 				so_5::receive_case(
 					so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() ),
 					[this]( so_5::mhood_t< msg_start > )
