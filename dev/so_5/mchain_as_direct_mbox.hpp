@@ -214,6 +214,11 @@ use_mchain( mchain_t chain )
 mchain_t
 as_mchain( const so_5::mbox_t & direct_mbox )
 	{
+std::cout << "as_mchain, pointer_dynamic_cast="
+<< dynamic_cast< impl::redirecting_wrapper_t * >(direct_mbox.get())
+<< ", reference_dynamic_cast="
+<< std::addressof(dynamic_cast< impl::redirecting_wrapper_t & >( *direct_mbox ))
+<< std::endl;
 		return dynamic_cast< impl::redirecting_wrapper_t & >( *direct_mbox )
 				.as_chain();
 	}
