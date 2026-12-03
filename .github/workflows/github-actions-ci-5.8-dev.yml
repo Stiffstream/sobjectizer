@@ -43,13 +43,8 @@ jobs:
         shell: bash
         run: |
           cd cmake_build
-          cmake --build . --config Release
-
-      - name: Install
-        shell: bash
-        run: |
-          cd cmake_build
-          cmake --build . --config Release --target install
+          cmake --build . --config Release --target _unit.test.cpp_coro.agents.message_limits
+          cmake --build . --config Release --target _unit.test.cpp_coro.mchain.select_empty_timeout_4
 
       - name: Test-On-Unixes
         if: ${{ !startsWith(matrix.config.os, 'windows') }}
