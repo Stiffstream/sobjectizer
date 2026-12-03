@@ -918,6 +918,10 @@ std::cout << "   handle_mchain_as_direct_mbox_on_agent_shutdown mchain will be c
 						// The content of the mchain has to be kept.
 						::so_5::mchain_props::close_mode_t::retain_content );
 			}
+		else
+			{
+std::cout << "   wrapper=" << wrapper << std::endl;
+			}
 	}
 
 } /* namespace anonymous */
