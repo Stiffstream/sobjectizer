@@ -279,6 +279,54 @@ make_handler_from_lambda_or_free_function( Lambda && lambda )
 	}
 
 /*!
+ * \brief The stuff to avoid internal compiler error in GCC 15.2
+ *
+ * The GCC 15.2 from Ubuntu 26.04.01 crashes on code like this:
+ * \code
+ * co_await (agent->*pfn)( something );
+ * \endcode
+ * This code is not a problem for GCC 13.3 or GCC 16.2, but the
+ * GCC 15.2 crashes. As a workaround a couple of helpers from
+ * this namespace has to be used.
+ */
+namespace gcc_15_2_workaround
+{
+
+template< typename Agent, typename Method_Pointer, typename Arg >
+decltype(auto)
+wrap_agent_method_call(
+	Agent * agent,
+	Method_Pointer pfn,
+	Arg && arg )
+	{
+		return (agent->*pfn)( std::forward<Arg>(arg) );
+	}
+
+template< typename Agent, typename Method_Pointer >
+[[nodiscard]]
+so_5::cpp_coro::details::top_level_task_t< void >
+make_top_level_task_from_agent_and_method_pointer(
+	Agent * agent,
+	Method_Pointer pfn,
+	message_ref_t msg )
+	{
+		using pfn_traits = is_agent_method_pointer<
+				method_arity::unary,
+				Method_Pointer>;
+
+		using arg_maker = event_handler_arg_maker<
+				typename so_5::details::lambda_traits::plain_argument_type<
+						typename pfn_traits::argument_type>::type >;
+
+		co_await wrap_agent_method_call(
+				agent,
+				pfn,
+				arg_maker::make_arg( msg ) );
+	}
+
+} /* namespace gcc_15_2_workaround */
+
+/*!
  * \brief Helper template for creation of event handler with actual
  * argument.
  *
@@ -294,9 +342,12 @@ make_handler_with_arg_for_agent(
 	Agent * agent,
 	Method_Pointer pfn )
 	{
-		using pfn_traits = is_agent_method_pointer<method_arity::unary, Method_Pointer>;
+		using pfn_traits = is_agent_method_pointer<
+				method_arity::unary,
+				Method_Pointer>;
 
-		static_assert( std::is_same<Agent, typename pfn_traits::agent_type>::value,
+		static_assert(
+				std::is_same<Agent, typename pfn_traits::agent_type>::value,
 				"Agent type must be the same" );
 
 		using arg_maker = event_handler_arg_maker<
@@ -315,16 +366,13 @@ make_handler_with_arg_for_agent(
 
 				method = [agent, pfn](message_ref_t & message_ref)
 				{
-					const auto task =
-						[]( Agent * agent, Method_Pointer pfn, message_ref_t msg )
-						-> top_level_task_t< void >
-					{
-						co_return co_await (agent->*pfn)(
-								arg_maker::make_arg( msg ) );
-					};
+					using namespace gcc_15_2_workaround;
 
 					agent->so_execute_top_level_task(
-							task( agent, pfn, message_ref ) );
+							make_top_level_task_from_agent_and_method_pointer(
+									agent,
+									pfn,
+									message_ref ) );
 				};
 			}
 		else

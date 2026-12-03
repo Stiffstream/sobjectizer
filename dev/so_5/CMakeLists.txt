@@ -50,6 +50,7 @@ set(SO_5_SRC exception.cpp
 	mbox.cpp
 	mchain.cpp
 	event_exception_logger.cpp
+	mchain_as_direct_mbox.cpp
 	agent.cpp
 	coop.cpp
 	queue_locks_defaults_manager.cpp

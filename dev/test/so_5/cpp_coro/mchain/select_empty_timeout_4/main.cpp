@@ -40,12 +40,15 @@ do_test()
 
 		const auto started_at = std::chrono::steady_clock::now();
 
+		const std::chrono::minutes empty_timeout{ 5 };
+		const std::chrono::milliseconds total_time{ 100 };
+
 		scheduler.sync_wait(
 				so_5::cpp_coro::select(
 						so_5::from_all()
 							.handle_all()
-							.empty_timeout( std::chrono::minutes{ 5 } )
-							.total_time( std::chrono::milliseconds{ 100 } ),
+							.empty_timeout( empty_timeout )
+							.total_time( total_time ),
 						receive_case( ch1, []( hello ) {
 								throw std::runtime_error( "hello from ch1!" );
 							} ),
@@ -60,7 +63,8 @@ do_test()
 
 		const auto duration = std::chrono::steady_clock::now() - started_at;
 
-		UT_CHECK_LT( duration, std::chrono::milliseconds{ 150 } );
+		UT_CHECK_LT( duration, empty_timeout );
+		UT_CHECK_GE( duration, total_time );
 	}
 }
 

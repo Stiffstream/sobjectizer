@@ -27,7 +27,7 @@ namespace so_5::cpp_coro::details
  *   doesn't support symmetric transfer;
  * - top_level_task_t::await_suspend returns `void` and does nothing.
  *
- * This type is created to create a coroutine wrapped around an
+ * This type is introduced to create a coroutine wrapped around an
  * actual user-provided coroutine. This special wrapped coro will be
  * used a special way. For example, it will never be used with
  * co_await statement. Only `resume` and `done` methods will be called

@@ -69,7 +69,8 @@ else()
 	message(STATUS "C++ standard is set to C++${CMAKE_CXX_STANDARD}")
 endif()
 
-if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+if((CMAKE_CXX_COMPILER_ID STREQUAL "Clang") OR
+	(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang"))
 	add_compile_options(
 		-Wall
 		-Wextra
