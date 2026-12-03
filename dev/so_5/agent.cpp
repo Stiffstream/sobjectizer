@@ -905,7 +905,8 @@ std::cout << "handle_mchain_as_direct_mbox_on_agent_shutdown mbox_ptr="
 std::cout << "   mbox_name=" << direct_mbox->query_name() << std::endl;
 		// Use a very simple approach: if mchain is used as direct_mbox
 		// then dynamic_cast successed. Otherwise we will get nullptr.
-		if( auto * wrapper = try_cast_to_wrapper( direct_mbox ) )
+		if( auto * wrapper = dynamic_cast< redirecting_wrapper_t * >(
+				direct_mbox.get() ) )
 			{
 std::cout << "   handle_mchain_as_direct_mbox_on_agent_shutdown mchain will be closed" << std::endl;
 				// The chain has to be closed.

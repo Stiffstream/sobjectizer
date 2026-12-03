@@ -13,6 +13,10 @@
 #define SO_5_MCHAIN_AS_DIRECT_MBOX_HPP
 
 #include <so_5/mbox.hpp>
+#include <so_5/mchain.hpp>
+#include <so_5/agent_tuning_options.hpp>
+
+#include <so_5/declspec.hpp>
 
 namespace so_5::mchain_as_direct_mbox
 {
@@ -26,7 +30,7 @@ namespace impl
  *
  * \since v.5.8.7
  */
-class redirecting_wrapper_t final
+class SO_5_TYPE redirecting_wrapper_t final
 	: public so_5::abstract_message_box_t
 	{
 		//! Mbox ID to be used.
@@ -36,81 +40,44 @@ class redirecting_wrapper_t final
 		const mchain_t m_chain;
 
 		mbox_id_t
-		id() const override
-			{
-				return m_id;
-			}
+		id() const override;
 
 		void
 		subscribe_event_handler(
 			const std::type_index & /*type_index*/,
-			abstract_message_sink_t & /*subscriber*/ ) override
-			{
-				SO_5_THROW_EXCEPTION( rc_not_implemented,
-						"subscribe_event_handler doesn't supported for "
-						"mchain_as_direct_mbox::redirecting_wrapper_t" );
-			}
+			abstract_message_sink_t & /*subscriber*/ ) override;
 
 		void
 		unsubscribe_event_handler(
 			const std::type_index & /*type_index*/,
-			abstract_message_sink_t & /*subscriber*/ ) noexcept override
-			{
-				// Nothing to do.
-			}
+			abstract_message_sink_t & /*subscriber*/ ) noexcept override;
 
 		std::string
-		query_name() const override
-			{
-				std::ostringstream s;
-				s << "<mbox:type=mchain_as_direct_mbox:id=" << m_id << ">";
-				return s.str();
-			}
+		query_name() const override;
 
 		mbox_type_t
-		type() const override
-			{
-				return mbox_type_t::multi_producer_single_consumer;
-			}
+		type() const override;
 
 		void
 		do_deliver_message(
 			message_delivery_mode_t delivery_mode,
 			const std::type_index & msg_type,
 			const message_ref_t & message,
-			unsigned int redirection_deep ) override
-			{
-				m_chain->do_deliver_message(
-						delivery_mode,
-						msg_type,
-						message,
-						redirection_deep );
-			}
+			unsigned int redirection_deep ) override;
 
 		void
 		set_delivery_filter(
 			const std::type_index & /*msg_type*/,
 			const delivery_filter_t & /*filter*/,
-			abstract_message_sink_t & /*subscriber*/ ) override
-			{
-				SO_5_THROW_EXCEPTION( rc_not_implemented,
-						"set_delivery_filter doesn't supported for "
-						"mchain_as_direct_mbox::redirecting_wrapper_t" );
-			}
+			abstract_message_sink_t & /*subscriber*/ ) override;
 
 		void
 		drop_delivery_filter(
 			const std::type_index & /*msg_type*/,
-			abstract_message_sink_t & /*subscriber*/ ) noexcept override
-			{
-				// Nothing to do.
-			}
+			abstract_message_sink_t & /*subscriber*/ ) noexcept override;
 
 		so_5::environment_t &
-		environment() const noexcept override
-			{
-				return m_chain->environment();
-			}
+		environment() const noexcept override;
 
 	public:
 		//! Initializing constructor.
@@ -119,29 +86,13 @@ class redirecting_wrapper_t final
 			mbox_id_t id,
 			//! The destination for redirected messages.
 			//! It's expected to be non-null.
-			mchain_t chain )
-			: m_id{ id }
-			, m_chain{ std::move(chain) }
-			{}
+			mchain_t chain );
 
 		//! Getter to obtain the target mchain.
 		[[nodiscard]]
 		mchain_t
-		as_chain() const noexcept
-			{
-				return m_chain;
-			}
+		as_chain() const noexcept;
 	};
-
-//FIXME: document or remove.
-[[nodiscard]] inline
-redirecting_wrapper_t *
-try_cast_to_wrapper( const so_5::mbox_t & direct_mbox )
-	{
-		auto * r = dynamic_cast< redirecting_wrapper_t * >(direct_mbox.get());
-std::cout << "try_cast_to_wrapper, ptr=" << direct_mbox.get() << ", pointer_dynamic_cast=" << r << std::endl;
-		return r;
-	}
 
 } /* namespace impl */
 
@@ -170,15 +121,10 @@ std::cout << "try_cast_to_wrapper, ptr=" << direct_mbox.get() << ", pointer_dyna
  *
  * \since v.5.8.7
  */
-[[nodiscard]] inline
+SO_5_FUNC
+[[nodiscard]]
 custom_direct_mbox_factory_t
-use_mchain( mchain_t chain )
-	{
-		return [chain]( partially_constructed_agent_ptr_t, mbox_t orig ) -> mbox_t
-			{
-				return { new impl::redirecting_wrapper_t{ orig->id(), chain } };
-			};
-	}
+use_mchain( mchain_t chain );
 
 //
 // as_mchain
@@ -220,18 +166,10 @@ use_mchain( mchain_t chain )
  *
  * \since v.5.8.7
  */
-[[nodiscard]] inline
+SO_5_FUNC
+[[nodiscard]]
 mchain_t
-as_mchain( const so_5::mbox_t & direct_mbox )
-	{
-std::cout << "as_mchain, pointer_dynamic_cast="
-<< dynamic_cast< impl::redirecting_wrapper_t * >(direct_mbox.get())
-<< ", reference_dynamic_cast="
-<< std::addressof(dynamic_cast< impl::redirecting_wrapper_t & >( *direct_mbox ))
-<< std::endl;
-		return dynamic_cast< impl::redirecting_wrapper_t & >( *direct_mbox )
-				.as_chain();
-	}
+as_mchain( const so_5::mbox_t & direct_mbox );
 
 } /* namespace so_5::mchain_as_direct_mbox */
 
