@@ -30,7 +30,7 @@ namespace impl
  *
  * \since v.5.8.7
  */
-class SO_5_TYPE redirecting_wrapper_t final
+class redirecting_wrapper_t final
 	: public so_5::abstract_message_box_t
 	{
 		//! Mbox ID to be used.
@@ -81,6 +81,7 @@ class SO_5_TYPE redirecting_wrapper_t final
 
 	public:
 		//! Initializing constructor.
+		SO_5_FUNC
 		redirecting_wrapper_t(
 			//! Mbox ID to be used.
 			mbox_id_t id,
@@ -90,6 +91,7 @@ class SO_5_TYPE redirecting_wrapper_t final
 
 		//! Getter to obtain the target mchain.
 		[[nodiscard]]
+		SO_5_FUNC
 		mchain_t
 		as_chain() const noexcept;
 	};
