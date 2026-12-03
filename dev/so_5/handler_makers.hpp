@@ -278,7 +278,20 @@ make_handler_from_lambda_or_free_function( Lambda && lambda )
 				std::forward< Lambda >(lambda) );
 	}
 
-//FIXME: document this!
+/*!
+ * \brief The stuff to avoid internal compiler error in GCC 15.2
+ *
+ * The GCC 15.2 from Ubuntu 26.04.01 crashes on code like this:
+ * \code
+ * co_await (agent->*pfn)( something );
+ * \endcode
+ * This code is not a problem for GCC 13.3 or GCC 16.2, but the
+ * GCC 15.2 crashes. As a workaround a couple of helpers from
+ * this namespace has to be used.
+ */
+namespace gcc_15_2_workaround
+{
+
 template< typename Agent, typename Method_Pointer, typename Arg >
 decltype(auto)
 wrap_agent_method_call(
@@ -289,7 +302,6 @@ wrap_agent_method_call(
 		return (agent->*pfn)( std::forward<Arg>(arg) );
 	}
 
-//FIXME: document this!
 template< typename Agent, typename Method_Pointer >
 [[nodiscard]]
 so_5::cpp_coro::details::top_level_task_t< void >
@@ -311,6 +323,8 @@ make_top_level_task_from_agent_and_method_pointer(
 				pfn,
 				arg_maker::make_arg( msg ) );
 	}
+
+} /* namespace gcc_15_2_workaround */
 
 /*!
  * \brief Helper template for creation of event handler with actual
@@ -352,24 +366,13 @@ make_handler_with_arg_for_agent(
 
 				method = [agent, pfn](message_ref_t & message_ref)
 				{
-#if 0
-					const auto task =
-						[]( Agent * agent, Method_Pointer pfn, message_ref_t msg )
-						-> top_level_task_t< void >
-					{
-						co_await (agent->*pfn)(
-								arg_maker::make_arg( msg ) );
-					};
+					using namespace gcc_15_2_workaround;
 
-					agent->so_execute_top_level_task(
-							task( agent, pfn, message_ref ) );
-#else
 					agent->so_execute_top_level_task(
 							make_top_level_task_from_agent_and_method_pointer(
 									agent,
 									pfn,
 									message_ref ) );
-#endif
 				};
 			}
 		else
