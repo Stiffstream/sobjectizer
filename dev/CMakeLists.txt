@@ -89,11 +89,6 @@ if((CMAKE_CXX_COMPILER_ID STREQUAL "Clang") OR
 		-Wno-exit-time-destructors
 		-Wno-global-constructors
 	)
-
-	if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
-		add_compile_options(-fno-assume-unique-vtables)
-	endif()
-
 	if(SOBJECTIZER_SANITIZE STREQUAL "thread")
 		add_compile_options(-fsanitize=thread)
 		add_link_options(-fsanitize=thread)

@@ -27,7 +27,7 @@ endif()
 
 if(UNITTEST_HAS_TO_BE_RUN)
 	add_executable(${UNITTEST} ${UNITTEST_SRCFILES})
-	target_link_libraries(${UNITTEST} ${SO_5_SHARED_LIB})
+	target_link_libraries(${UNITTEST} ${SO_5_STATIC_LIB})
 	add_test(NAME ${UNITTEST} COMMAND ${SO_5_TEST_LAUNCHER} ${UNITTEST})
 	if(UNITTEST_SHOULD_FAIL)
 		set_property(TEST ${UNITTEST} PROPERTY WILL_FAIL TRUE)
