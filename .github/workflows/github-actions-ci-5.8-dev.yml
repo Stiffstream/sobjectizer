@@ -45,6 +45,7 @@ jobs:
         run: |
           cd cmake_build
           cmake --build . --config Release --target _unit.test.cpp_coro.agents.mchain_as_direct_mbox_at_shutdown
+          cmake --build . --config Release --target _unit.test.cpp_coro.agents.mchain_as_direct_mbox_at_shutdown_2
 
       - name: Test-On-Unixes
         if: ${{ !startsWith(matrix.config.os, 'windows') }}
@@ -52,5 +53,6 @@ jobs:
         run: |
           cd cmake_build
           ./bin/_unit.test.cpp_coro.agents.mchain_as_direct_mbox_at_shutdown
+          ./bin/_unit.test.cpp_coro.agents.mchain_as_direct_mbox_at_shutdown_2
 
 
