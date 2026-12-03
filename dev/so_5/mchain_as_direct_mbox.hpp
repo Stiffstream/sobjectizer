@@ -121,8 +121,8 @@ class SO_5_TYPE redirecting_wrapper_t final
  *
  * \since v.5.8.7
  */
-SO_5_FUNC
 [[nodiscard]]
+SO_5_FUNC
 custom_direct_mbox_factory_t
 use_mchain( mchain_t chain );
 
@@ -166,8 +166,8 @@ use_mchain( mchain_t chain );
  *
  * \since v.5.8.7
  */
-SO_5_FUNC
 [[nodiscard]]
+SO_5_FUNC
 mchain_t
 as_mchain( const so_5::mbox_t & direct_mbox );
 
