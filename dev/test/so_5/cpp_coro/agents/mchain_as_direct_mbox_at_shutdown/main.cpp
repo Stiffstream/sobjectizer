@@ -89,6 +89,7 @@ public:
 					so_5::send_delayed< msg_complete >( *this, 50ms );
 				} )
 			.event( [this]( mhood_t< msg_complete > ) {
+std::cout << "stopping the SOEnv" << std::endl;
 					so_environment().stop();
 				} )
 			;

@@ -43,15 +43,13 @@ jobs:
         shell: bash
         run: |
           cd cmake_build
-          cmake --build . --config Release --target _unit.test.cpp_coro.agents.message_limits
-          cmake --build . --config Release --target _unit.test.cpp_coro.mchain.select_empty_timeout_4
+          cmake --build . --config Release --target _unit.test.cpp_coro.agents.mchain_as_direct_mbox_at_shutdown
 
       - name: Test-On-Unixes
         if: ${{ !startsWith(matrix.config.os, 'windows') }}
         shell: bash
         run: |
           cd cmake_build
-          ./bin/_unit.test.cpp_coro.agents.message_limits
-          ./bin/_unit.test.cpp_coro.mchain.select_empty_timeout_4
+          ./bin/_unit.test.cpp_coro.agents.mchain_as_direct_mbox_at_shutdown
 
 

@@ -897,6 +897,8 @@ handle_mchain_as_direct_mbox_on_agent_shutdown(
 	//! The direct mbox of the agent.
 	const mbox_t & direct_mbox )
 	{
+std::cout << "handle_mchain_as_direct_mbox_on_agent_shutdown mbox_id="
+<< direct_mbox->id() << std::endl;
 		using namespace ::so_5::mchain_as_direct_mbox::impl;
 
 		// Use a very simple approach: if mchain is used as direct_mbox
@@ -904,6 +906,7 @@ handle_mchain_as_direct_mbox_on_agent_shutdown(
 		if( auto * wrapper = dynamic_cast< redirecting_wrapper_t * >(
 				direct_mbox.get() ) )
 			{
+std::cout << "   handle_mchain_as_direct_mbox_on_agent_shutdown mchain will be closed" << std::endl;
 				// The chain has to be closed.
 				// We assume that repeative close() calls are safe. So it the
 				// chain is already closed then nothing happens.
