@@ -59,7 +59,7 @@ class a_test_t : public so_5::agent_t
 		const so_5::mbox_t m_shutdowner_mbox;
 };
 
-std::atomic_uint a_test_t::m_workers = ATOMIC_VAR_INIT( 0 );
+std::atomic_uint a_test_t::m_workers{ 0u };
 
 class a_shutdowner_t : public so_5::agent_t
 {

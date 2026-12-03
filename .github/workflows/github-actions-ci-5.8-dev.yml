@@ -2,7 +2,7 @@ name: GitHub Actions CI for 5.8-dev
 
 on:
   push:
-    branches: [5.8-dev]
+    branches: [5.8-dev-5.8.7-mac-os-fixes-2]
 
 jobs:
   build_and_check:
@@ -13,20 +13,6 @@ jobs:
       matrix:
         config:
         - {
-            name: "Windows Latest MSVC",
-            os: windows-latest,
-            cc: "cl",
-            cxx: "cl",
-            generator: "NMake Makefiles"
-          }
-        - {
-            name: "Ubuntu Latest GCC",
-            os: ubuntu-latest,
-            cc: "gcc",
-            cxx: "g++",
-            generator: "Unix Makefiles"
-          }
-        - {
             name: "macOS Latest clang",
             os: macos-latest,
             cc: "clang",
@@ -36,9 +22,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-
-      - uses: ilammy/msvc-dev-cmd@v1.5.0
-        if: startsWith(matrix.config.os, 'windows')
 
       - name: Configure
         shell: bash
@@ -58,19 +41,6 @@ jobs:
         run: |
           cd cmake_build
           cmake --build . --config Release
-
-      - name: Install
-        shell: bash
-        run: |
-          cd cmake_build
-          cmake --build . --config Release --target install
-
-      - name: Test-On-Windows
-        if: startsWith(matrix.config.os, 'windows')
-        shell: bash
-        run: |
-          cd cmake_build
-          ./run_tests.bat target Release
 
       - name: Test-On-Unixes
         if: ${{ !startsWith(matrix.config.os, 'windows') }}
