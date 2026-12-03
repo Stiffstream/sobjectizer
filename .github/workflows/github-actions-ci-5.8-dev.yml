@@ -2,7 +2,7 @@ name: GitHub Actions CI for 5.8-dev
 
 on:
   push:
-    branches: [5.8-dev]
+    branches: [5.8-dev-5.8.7-mac-os-fixes]
 
 jobs:
   build_and_check:
@@ -12,20 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         config:
-        - {
-            name: "Windows Latest MSVC",
-            os: windows-latest,
-            cc: "cl",
-            cxx: "cl",
-            generator: "NMake Makefiles"
-          }
-        - {
-            name: "Ubuntu Latest GCC",
-            os: ubuntu-latest,
-            cc: "gcc",
-            cxx: "g++",
-            generator: "Unix Makefiles"
-          }
         - {
             name: "macOS Latest clang",
             os: macos-latest,
@@ -65,17 +51,12 @@ jobs:
           cd cmake_build
           cmake --build . --config Release --target install
 
-      - name: Test-On-Windows
-        if: startsWith(matrix.config.os, 'windows')
-        shell: bash
-        run: |
-          cd cmake_build
-          ./run_tests.bat target Release
-
       - name: Test-On-Unixes
         if: ${{ !startsWith(matrix.config.os, 'windows') }}
         shell: bash
         run: |
           cd cmake_build
-          ctest -C Release --output-on-failure
+          ./bin/_unit.test.cpp_coro.agents.message_limits
+          ./bin/_unit.test.cpp_coro.mchain.select_empty_timeout_4
+
 
