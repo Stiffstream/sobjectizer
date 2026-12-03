@@ -133,6 +133,16 @@ class redirecting_wrapper_t final
 			}
 	};
 
+//FIXME: document or remove.
+[[nodiscard]] inline
+redirecting_wrapper_t *
+try_cast_to_wrapper( const so_5::mbox_t & direct_mbox )
+	{
+		auto * r = dynamic_cast< redirecting_wrapper_t * >(direct_mbox.get());
+std::cout << "try_cast_to_wrapper, ptr=" << direct_mbox.get() << ", pointer_dynamic_cast=" << r << std::endl;
+		return r;
+	}
+
 } /* namespace impl */
 
 //
