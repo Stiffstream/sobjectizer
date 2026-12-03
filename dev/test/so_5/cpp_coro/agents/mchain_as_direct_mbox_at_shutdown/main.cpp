@@ -45,7 +45,7 @@ public:
 		so_5::send< msg_start >( *this );
 
 		co_await so_5::cpp_coro::select(
-				so_5::from_all().handle_all(),
+				so_5::from_all().handle_all().no_wait_on_empty(),
 				so_5::receive_case(
 					so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() ),
 					[this]( so_5::mhood_t< msg_start > )
