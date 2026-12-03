@@ -15,9 +15,8 @@
 
 #include <test/3rd_party/various_helpers/time_limited_execution.hpp>
 
-std::atomic_uint agents_destroyed = ATOMIC_VAR_INIT( 0 );
-std::atomic< so_5::environment_t * > environment =
-	ATOMIC_VAR_INIT( nullptr );
+std::atomic_uint agents_destroyed{ 0u };
+std::atomic< so_5::environment_t * > environment{ nullptr };
 
 const unsigned int agents_count = 1024;
 
