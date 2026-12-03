@@ -44,17 +44,6 @@ public:
 	{
 		so_5::send< msg_start >( *this );
 
-		auto ch1 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
-		(void)ch1;
-		auto ch2 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
-		(void)ch2;
-		auto ch3 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
-		(void)ch3;
-		auto ch4 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
-		(void)ch4;
-		auto ch5 = so_5::mchain_as_direct_mbox::as_mchain( so_direct_mbox() );
-		(void)ch5;
-
 		co_await so_5::cpp_coro::select(
 				so_5::from_all().handle_all(),
 				so_5::receive_case(
@@ -113,7 +102,13 @@ std::cout << "stopping the SOEnv" << std::endl;
 				so_5::disp::one_thread::make_dispatcher(
 						so_environment() ).binder(),
 				[this]( so_5::coop_t & coop ) {
+#if 0
 					coop.make_agent< a_child_t >( so_direct_mbox() );
+#else
+					auto * c = coop.make_agent< a_child_t >( so_direct_mbox() );
+					auto chain = so_5::mchain_as_direct_mbox::as_mchain( c->so_direct_mbox() );
+					std::cout << "=== " << chain->size() << " ===" << std::endl;
+#endif
 				} );
 	}
 };
