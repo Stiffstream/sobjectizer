@@ -17,6 +17,7 @@
 #include <string_view>
 #include <cstring>
 #include <ostream>
+#include <utility>
 
 namespace so_5
 {
@@ -71,7 +72,8 @@ class prefix_t
 		/*!
 		 * Gets no more than max_length symbols.
 		 */
-		prefix_t( const std::string & value ) noexcept( noexcept(value.c_str()) )
+		prefix_t( const std::string & value )
+		noexcept( noexcept(std::declval<const std::string &>().c_str()) )
 			:	prefix_t( value.c_str() )
 			{}
 
@@ -89,7 +91,8 @@ class prefix_t
 		 */
 		[[nodiscard]]
 		constexpr std::string_view
-		as_string_view() const noexcept( noexcept(std::string_view{std::declval<const char *>()}) )
+		as_string_view() const
+		noexcept( noexcept(std::string_view{std::declval<const char *>()}) )
 			{
 				return { m_value };
 			}
