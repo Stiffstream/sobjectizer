@@ -11,6 +11,8 @@
 
 #include <so_5/mchain_as_direct_mbox.hpp>
 
+#include <sstream>
+
 namespace so_5::mchain_as_direct_mbox
 {
 
