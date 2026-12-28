@@ -74,20 +74,31 @@ class a_controller_t : public so_5::agent_t
 						.event( &a_controller_t::evt_activity_tracking );
 
 				so_default_state().event(
-						[this](mhood_t< finish >) { so_deregister_agent_coop_normally(); } );
+						[this](mhood_t< finish >) {
+							std::cout << "***\n" "*** finishing the work\n"
+								"***" << std::endl;
+
+							so_deregister_agent_coop_normally();
+						} );
 			}
 
 		virtual void
 		so_evt_start() override
 			{
-				create_child_coops();
+				so_5::send_delayed< finish >( *this,
+						std::chrono::seconds( 6 ) );
 
 				so_environment().stats_controller().set_distribution_period(
 						std::chrono::milliseconds(500) );
 				so_environment().stats_controller().turn_on();
 
-				so_5::send_delayed< finish >( *this,
-						std::chrono::seconds( 6 ) );
+				create_child_coops();
+			}
+
+		so_5::exception_reaction_t
+		so_exception_reaction() const noexcept override
+			{
+				return so_5::ignore_exception;
 			}
 
 	private :

@@ -65,6 +65,64 @@ send_thread_activity_stats(
 				wt.take_activity_stats() );
 	}
 
+/*!
+ * \brief Helper for automatically shutdown worker thread in the destructor.
+ *
+ * \note
+ * This class doesn't implement creation and launching of threads, it's
+ * expected that this will be done by dispatcher_template_t.
+ *
+ * \since v.5.8.7.3
+ */
+template< typename Work_Thread >
+struct worker_threads_holder_t
+	{
+		//! Working threads for every priority.
+		std::array<
+				std::unique_ptr< Work_Thread >,
+				so_5::prio::total_priorities_count >
+			m_threads;
+
+		//! Counters for agent count for every priority.
+		std::array< std::atomic< std::size_t >, so_5::prio::total_priorities_count >
+				m_agents_per_priority;
+
+		//! Indicators of successful invocation of `start` for worker
+		//! threads.
+		std::array< bool, so_5::prio::total_priorities_count >
+			m_thread_started_flags;
+
+		worker_threads_holder_t()
+			{
+				// All thread_started_flags have to be initialized properly.
+				for( auto & f : m_thread_started_flags )
+					{
+						f = false;
+					}
+			}
+
+		~worker_threads_holder_t()
+		{
+			using namespace so_5::prio;
+
+			for( std::size_t i = 0; i != total_priorities_count; ++i )
+				{
+					if( m_threads[ i ] && m_thread_started_flags[ i ] )
+						{
+							m_threads[ i ]->shutdown();
+						}
+				}
+
+			for( std::size_t i = 0; i != total_priorities_count; ++i )
+				{
+					if( m_threads[ i ] && m_thread_started_flags[ i ] )
+						{
+							m_threads[ i ]->wait();
+						}
+				}
+		}
+	};
+
 } /* namespace anonymous */
 
 //
@@ -85,22 +143,27 @@ class dispatcher_template_t final : public disp_binder_t
 			const std::string_view name_base,
 			disp_params_t params )
 			:	m_data_source{
-					outliving_mutable(env.get().stats_repository()),
 					name_base,
 					outliving_mutable(*this)
 				}
 			{
 				allocate_work_threads( env.get(), params );
 				launch_work_threads();
+
+				// Only now we can start the data_source.
+				m_data_source.start(
+						outliving_mutable( env.get().stats_repository() ) );
+
+				// NOTE: don't expect exceptions here.
+				// If some actions will be added here then it's necessary
+				// to add m_data_source.stop() call.
 			}
 
 		~dispatcher_template_t() noexcept override
 			{
-				for( auto & t : m_threads )
-					t->shutdown();
-
-				for( auto & t : m_threads )
-					t->wait();
+				// The data_source has to be stopped manually before
+				// stopping worker threads.
+				m_data_source.stop();
 			}
 
 		void
@@ -124,9 +187,10 @@ class dispatcher_template_t final : public disp_binder_t
 				const auto priority = agent.so_priority();
 
 				agent.so_bind_to_dispatcher(
-						*(m_threads[ to_size_t(priority) ]->get_agent_binding()) );
+						*(m_threads_data.m_threads[ to_size_t(priority) ]
+								->get_agent_binding()) );
 
-				m_agents_per_priority[ to_size_t(priority) ] += 1;
+				m_threads_data.m_agents_per_priority[ to_size_t(priority) ] += 1;
 			}
 
 		void
@@ -135,7 +199,7 @@ class dispatcher_template_t final : public disp_binder_t
 			{
 				const auto priority = agent.so_priority();
 
-				m_agents_per_priority[ to_size_t(priority) ] -= 1;
+				m_threads_data.m_agents_per_priority[ to_size_t(priority) ] -= 1;
 			}
 
 		bool
@@ -180,7 +244,7 @@ class dispatcher_template_t final : public disp_binder_t
 						auto & disp = m_dispatcher.get();
 
 						so_5::prio::for_each_priority( [&]( priority_t p ) {
-								auto agents = disp.m_agents_per_priority[
+								auto agents = disp.m_threads_data.m_agents_per_priority[
 										to_size_t(p) ].load( std::memory_order_acquire );
 
 								agents_count += agents;
@@ -189,7 +253,7 @@ class dispatcher_template_t final : public disp_binder_t
 										mbox,
 										p,
 										agents,
-										*(disp.m_threads[ to_size_t(p) ]) );
+										*(disp.m_threads_data.m_threads[ to_size_t(p) ]) );
 							} );
 
 						so_5::send< stats::messages::quantity< std::size_t > >(
@@ -229,15 +293,11 @@ class dispatcher_template_t final : public disp_binder_t
 			};
 
 		//! Data source for run-time monitoring.
-		stats::auto_registered_source_holder_t< disp_data_source_t >
+		stats::manually_registered_source_holder_t< disp_data_source_t >
 				m_data_source;
 
-		//! Working threads for every priority.
-		std::vector< std::unique_ptr< Work_Thread > > m_threads;
-
-		//! Counters for agent count for every priority.
-		std::array< std::atomic< std::size_t >, so_5::prio::total_priorities_count >
-				m_agents_per_priority;
+		//! Data related to worker threads.
+		worker_threads_holder_t< Work_Thread > m_threads_data;
 
 		//! Allocate work threads for dispatcher.
 		void
@@ -245,16 +305,18 @@ class dispatcher_template_t final : public disp_binder_t
 			environment_t & env,
 			const disp_params_t & params )
 			{
-				m_threads.reserve( so_5::prio::total_priorities_count );
-				so_5::prio::for_each_priority( [&]( so_5::priority_t ) {
+				using namespace so_5::prio;
+
+				for( std::size_t i = 0; i != total_priorities_count; ++i )
+					{
 						auto lock_factory = params.queue_params().lock_factory();
 
 						auto t = std::make_unique< Work_Thread >(
 								acquire_work_thread( params, env ),
 								std::move(lock_factory) );
 
-						m_threads.push_back( std::move(t) );
-					} );
+						m_threads_data.m_threads[ i ] = std::move(t);
+					}
 			}
 
 		//! Start all working threads.
@@ -265,39 +327,16 @@ class dispatcher_template_t final : public disp_binder_t
 				using namespace so_5::details;
 				using namespace so_5::prio;
 
-				// This helper vector will be used for shutdown of
-				// started threads in the case of an exception.
-				std::array< Work_Thread *, total_priorities_count > started_threads;
-				// Initially all items must be NULL.
-				fill( begin(started_threads), end(started_threads), nullptr );
+				for( std::size_t i = 0; i != total_priorities_count; ++i )
+					{
+						m_threads_data.m_agents_per_priority[ i ].store( 0,
+								std::memory_order_release );
 
-				do_with_rollback_on_exception( [&] {
-						for( std::size_t i = 0; i != total_priorities_count; ++i )
-							{
-								m_agents_per_priority[ i ].store( 0,
-										std::memory_order_release );
-
-								m_threads[ i ]->start();
-
-								// Thread successfully started. Pointer to it
-								// must be used on rollback.
-								started_threads[ i ] = m_threads[ i ].get();
-							}
-					},
-					[&] {
-						invoke_noexcept_code( [&] {
-							// Shutdown all started threads.
-							for( auto t : started_threads )
-								if( t )
-									{
-										t->shutdown();
-										t->wait();
-									}
-								else
-									// No more started threads.
-									break;
-						} );
-					} );
+						m_threads_data.m_threads[ i ]->start();
+						// An important operation: without this flag the
+						// thread won't be marked as started.
+						m_threads_data.m_thread_started_flags[ i ] = true;
+					}
 			}
 	};
 
