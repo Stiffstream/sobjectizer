@@ -95,12 +95,6 @@ class a_controller_t : public so_5::agent_t
 				create_child_coops();
 			}
 
-		so_5::exception_reaction_t
-		so_exception_reaction() const noexcept override
-			{
-				return so_5::ignore_exception;
-			}
-
 	private :
 		struct finish : public so_5::signal_t {};
 
